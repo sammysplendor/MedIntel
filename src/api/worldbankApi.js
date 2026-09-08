@@ -3,16 +3,20 @@ import { worldbankApi } from "./axiosInstance";
 
 export const getCountries = async () => {
   try {
-    const response = await worldbankApi.get("/country");
+    const response = await worldbankApi.get("/country", {
+      params: {
+        per_page: 400,
+      },
+    });
     console.log(response.data);
 
-    // return response.data[1];
     return {
       total: response.data[0].total,
       list: response.data[1],
     };
   } catch (error) {
     console.error("Error fetching countries:", error);
+    throw error;
   }
 };
 
@@ -147,5 +151,23 @@ export const getIndicatorHistory = async (countryCode, indicatorCode) => {
     return response.data[1] ?? [];
   } catch (error) {
     console.error("Error fetching country indicator history:", error);
+  }
+};
+
+export const getAllIndicatorData = async (indicatorCode) => {
+  try {
+    const response = await worldbankApi.get(
+      `country/all/indicator/${indicatorCode}`,
+      {
+        params: {
+          MRV: 1,
+        },
+      },
+    );
+
+    return response.data[1] ?? [];
+  } catch (error) {
+    console.error("Erro fetching indicators:", error);
+    throw error;
   }
 };
