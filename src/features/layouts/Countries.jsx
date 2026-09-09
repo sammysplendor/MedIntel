@@ -4,10 +4,9 @@ import { indicatorOptions } from "../../utils/indicators";
 import { getAllIndicatorData, getCountries } from "../../api/worldbankApi";
 
 const Countries = () => {
-  const [selectedIndicator, setSelectedIndicator] = useState(
-    indicatorOptions[0].code,
-  );
+  const [selectedIndicator, setSelectedIndicator] = useState("");
   const [rankingData, setRankingData] = useState([]);
+  const [loadingData, setLoadingData] = useState(false);
 
   const handleIndicator = (e) => {
     setSelectedIndicator(e.target.value);
@@ -17,6 +16,7 @@ const Countries = () => {
     const fetchRanking = async () => {
       if (!selectedIndicator) return;
 
+      setLoadingData(true);
       try {
         const [indicatorData, countriesResponse] = await Promise.all([
           getAllIndicatorData(selectedIndicator),
@@ -66,6 +66,8 @@ const Countries = () => {
         );
       } catch (error) {
         console.error("Error fetching ranking data:", error);
+      } finally {
+        setLoadingData(false);
       }
     };
 
@@ -101,7 +103,12 @@ const Countries = () => {
         </select>
       </section>
 
-      {rankingData.length > 0 && selectedIndicatorOption && (
+      {!selectedIndicatorOption ? (
+        <div className="mx-auto w-3/4 rounded-xl bg-surface py-16 flex flex-col gap-8 justify-center items-center">
+          <h3>No data</h3>
+          <p>Please select an indicator to see global ranking</p>
+        </div>
+      ) : rankingData.length > 0 ? (
         <section>
           <div>
             <h2>{selectedIndicatorOption.label} Global Ranking</h2>
@@ -112,17 +119,23 @@ const Countries = () => {
             {rankingData.map((country, index) => (
               <div key={country.countryiso3code} className="flex gap-4 mb-4">
                 <h5>{index + 1}</h5>
-                <h5>
-                  {country.countryName}: {" "}
-                  {Number(country.value).toLocaleString(undefined, {
-                    maximumFractionDigits: 1,
-                  })}
-                </h5>
+                {loadingData ? (
+                  <p>
+                    <i>Loading country...</i>
+                  </p>
+                ) : (
+                  <h5>
+                    {country.countryName}:{" "}
+                    {Number(country.value).toLocaleString(undefined, {
+                      maximumFractionDigits: 1,
+                    })}
+                  </h5>
+                )}
               </div>
             ))}
           </div>
         </section>
-      )}
+      ) : null}
     </div>
   );
 };
