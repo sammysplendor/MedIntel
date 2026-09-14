@@ -1,8 +1,114 @@
+import { useEffect, useState } from "react";
+import styles from "../../styles/features styles/Countries.module.css";
+import { immunizationOptions } from "../../utils/indicators";
+import { getCountries } from "../../api/worldbankApi";
+import useVaccination from "../../hooks/useVaccination";
+
 const Vaccinations = () => {
+  const [countryList, setCountryList] = useState([]);
+  const [typeCountryName, setTypedCountryName] = useState("");
+  const [selectedImmunization, setSelectedImmunization] = useState("");
+
+  useEffect(() => {
+    const fetchCountryList = async () => {
+      const country = await getCountries();
+      setCountryList(country.list);
+    };
+    fetchCountryList();
+  }, []);
+
+  const handleCountryChange = (e) => {
+    const inputValue = e.target.value;
+    setTypedCountryName(inputValue);
+  };
+
+  const { data, loading, error, latestRecord } =
+    useVaccination(selectedImmunization);
+
+  const selectedImmunizationOption = immunizationOptions.find(
+    (immunization) => immunization.code === selectedImmunization,
+  );
+
   return (
-    <div className="mainContent">
-      <h2>Vaccinations</h2>
-    </div>
+    <main className="mainContent">
+      <section className={styles.pageHeader}>
+        <h1>Vaccinations</h1>
+        <p>Monitor routine childhood immunization coverage worldwide.</p>
+        <span className="mt-8 py-2 px-4 bg-surface rounded-full border border-text-secondary w-fit">
+          <small className="text-text-primary">Source: </small>
+          <small className="text-text-secondary">World Bank</small>
+        </span>
+      </section>
+
+      {/* ===== SELECTOR SECTION ===== */}
+      <section className="flex justify-between">
+        {/* ----- Immunization ----- */}
+        <select
+          name="Immmunizations"
+          className="p-4 bg-surface rounded-button border border-border"
+          value={selectedImmunization}
+          onChange={(e) => setSelectedImmunization(e.target.value)}
+        >
+          <option value="immunization">Select Immunization</option>
+
+          {immunizationOptions.map((option) => (
+            <option value={option.code} key={option.code}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+
+        {/* ----- Countries ----- */}
+        <input
+          type="text"
+          list="country-options"
+          placeholder="Choose or type a country"
+          className="p-4 rounded-button border border-border w-fit placeholder:text-[1.4rem] text-[1.4rem]"
+          value={typeCountryName}
+          onChange={handleCountryChange}
+        />
+
+        <datalist id="country-options">
+          {countryList.map((country) => (
+            <option key={country.id} value={country.name} />
+          ))}
+        </datalist>
+      </section>
+
+      {/* ===== VACCINATION RESULT SECTION ===== */}
+      <section>
+        {!selectedImmunizationOption ? (
+          <div className="mx-auto w-3/4 rounded-xl bg-surface py-16 flex flex-col gap-8 justify-center items-center">
+            <h3>No data</h3>
+            <p>Please select an immunization option to see Vaccination data</p>
+          </div>
+        ) : (
+          <section>
+            {loading && (
+              <h3 className="text-text-secondary">
+                <i>Loading vaccination data...</i>
+              </h3>
+            )}
+
+            {error && (
+              <p>
+                Unable to load vaccination data. Please check your network and
+                try again.
+              </p>
+            )}
+
+            {!loading && !error && latestRecord && (
+              <div>
+                <h2>
+                  Vaccination result for {selectedImmunizationOption.label}
+                </h2>
+                <p className="text-text-primary">{latestRecord.value}</p>
+              </div>
+            )}
+          </section>
+        )}
+      </section>
+    </main>
   );
 };
 

@@ -77,3 +77,70 @@ export const indicatorOptions = [
       "Percentage of the population using at least basic drinking water services.",
   },
 ];
+
+export const immunizationOptions = [
+  {
+    label: "Measles Immunization",
+    value: "measlesImmunization",
+    code: "SH.IMM.MEAS",
+    unit: "%",
+    description:
+      "Percentage of children ages 12-23 months who have received the measles vaccine.",
+  },
+  {
+    label: "DPT Immunization",
+    value: "dptImmunization",
+    code: "SH.IMM.IDPT",
+    unit: "%",
+    description:
+      "Percentage of children ages 12-23 months who have received the diphtheria, pertussis, and tetanus (DPT) vaccine.",
+  },
+  {
+    label: "Hepatitis B3 Immunization",
+    value: "hepb3Immunization",
+    code: "SH.IMM.HEPB",
+    unit: "%",
+    description:
+      "Percentage of 1-year-olds who have received three doses of the Hepatitis B (HepB3) vaccine.",
+  },
+  {
+    label: "Polio3 Immunization",
+    value: "polio3Immunization",
+    code: "SH.IMM.POL3",
+    unit: "%",
+    description:
+      "Percentage of 1-year-olds who have received three doses of the polio (Pol3) vaccine.",
+  },
+  {
+    label: "Hib3 Immunization",
+    value: "hib3Immunization",
+    code: "SH.IMM.HIB3",
+    unit: "%",
+    description:
+      "Percentage of 1-year-olds who have received three doses of the Haemophilus influenzae type b vaccine.",
+  },
+  {
+    label: "BCG (Tuberculosis) Immunization",
+    value: "bcgImmunization",
+    code: "SH.IMM.IBCG",
+    unit: "%",
+    description:
+      "Percentage of 1-year-olds who have received the Bacille Calmette-Guérin (BCG) tuberculosis vaccine.",
+  },
+  {
+    label: "Pneumococcal (PCV3) Immunization",
+    value: "pneumococcalImmunization",
+    code: "SH.IMM.PCV3",
+    unit: "%",
+    description:
+      "Percentage of 1-year-olds who have received three doses of the pneumococcal conjugate vaccine.",
+  },
+  {
+    label: "Rotavirus Immunization",
+    value: "rotavirusImmunization",
+    code: "SH.IMM.ROTA",
+    unit: "%",
+    description:
+      "Percentage of 1-year-olds who have received the final dose of the rotavirus vaccine.",
+  },
+];

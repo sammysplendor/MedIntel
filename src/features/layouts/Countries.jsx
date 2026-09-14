@@ -2,6 +2,7 @@ import styles from "../../styles/features styles/Countries.module.css";
 import { useEffect, useState } from "react";
 import { indicatorOptions } from "../../utils/indicators";
 import { getAllIndicatorData, getCountries } from "../../api/worldbankApi";
+import Footer from "../../components/Footer";
 
 const Countries = () => {
   const [selectedIndicator, setSelectedIndicator] = useState("");
@@ -23,35 +24,38 @@ const Countries = () => {
           getCountries(),
         ]);
 
-        const countries = countriesResponse.list;
+        // Safely access list whether response is an object or array
+        const countries = Array.isArray(countriesResponse)
+          ? countriesResponse[1]
+          : countriesResponse?.list || [];
 
         // Get only genuine countries
         const actualCountries = countries.filter(
-          (country) => country.region?.value !== "Aggregates",
-        );
-
-        // Create a Set of valid country IDs
-        const countryIds = new Set(
-          actualCountries.map((country) => country.id || country.iso2Code),
+          (country) =>
+            country.region?.value !== "Aggregates" &&
+            country.region?.id !== "NA",
         );
 
         // Create a map for exact country names
         const countryNames = new Map(
-          actualCountries.map((country) => [
-            country.id,
-            country.country?.value,
-          ]),
+          actualCountries.map((country) => [country.id, country.name]),
         );
+
+        // Create a Set of valid country IDs
+        const countryIds = new Set(countryNames.keys());
 
         // Keep only indicator records belonging to actual countries
         const actualCountriesOnly = indicatorData.filter(
-          (item) => item.value !== null && countryIds.has(item.countryiso3code),
+          (item) =>
+            item.value !== null &&
+            item.value !== undefined &&
+            countryIds.has(item.countryiso3code),
         );
 
         // Sort by highest reported value and take top 10
         const top10 = actualCountriesOnly
           .sort((a, b) => Number(b.value) - Number(a.value))
-          .slice(0, 10);
+          .slice(0, 20);
 
         console.log("Top 10:", top10);
 
@@ -79,7 +83,7 @@ const Countries = () => {
   );
 
   return (
-    <div className="mainContent">
+    <main className="mainContent">
       <section className={styles.pageHeader}>
         <h1>Countries</h1>
         <p>Compare global health indicators across countries.</p>
@@ -112,7 +116,7 @@ const Countries = () => {
         <section>
           <div>
             <h2>{selectedIndicatorOption.label} Global Ranking</h2>
-            <p>Top 10 countries with the highest reported values</p>
+            <p>Top 20 countries with the highest reported values</p>
           </div>
 
           <div className="p-8">
@@ -124,19 +128,27 @@ const Countries = () => {
                     <i>Loading country...</i>
                   </p>
                 ) : (
-                  <h5>
-                    {country.countryName}:{" "}
-                    {Number(country.value).toLocaleString(undefined, {
-                      maximumFractionDigits: 1,
-                    })}
-                  </h5>
+                  <div className="flex items-center gap-2">
+                    <h5>
+                      <span className="font-light">{country.countryName}:</span>{" "}
+                      {Number(country.value).toLocaleString(undefined, {
+                        maximumFractionDigits: 1,
+                      })}
+                    </h5>
+                    <span className="text-text-secondary text-[1.4rem]">
+                      {selectedIndicatorOption.unit}
+                    </span>
+                  </div>
                 )}
               </div>
             ))}
           </div>
         </section>
       ) : null}
-    </div>
+
+      {/* ===== FOOTER ===== */}
+      <Footer />
+    </main>
   );
 };
 
