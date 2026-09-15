@@ -6,7 +6,8 @@ import useVaccination from "../../hooks/useVaccination";
 
 const Vaccinations = () => {
   const [countryList, setCountryList] = useState([]);
-  const [typeCountryName, setTypedCountryName] = useState("");
+  const [typedCountryName, setTypedCountryName] = useState("");
+  const [selectedCountryCode, setSelectedCountryCode] = useState("");
   const [selectedImmunization, setSelectedImmunization] = useState("");
 
   useEffect(() => {
@@ -18,12 +19,19 @@ const Vaccinations = () => {
   }, []);
 
   const handleCountryChange = (e) => {
-    const inputValue = e.target.value;
-    setTypedCountryName(inputValue);
+    const countryName = e.target.value;
+    setTypedCountryName(countryName);
+
+    const selectedCountry = countryList.find(
+      (country) => country.name === countryName,
+    );
+    setSelectedCountryCode(selectedCountry?.id);
   };
 
-  const { data, loading, error, latestRecord } =
-    useVaccination(selectedImmunization);
+  const { data, loading, error, latestRecord } = useVaccination(
+    selectedCountryCode,
+    selectedImmunization,
+  );
 
   const selectedImmunizationOption = immunizationOptions.find(
     (immunization) => immunization.code === selectedImmunization,
@@ -64,7 +72,7 @@ const Vaccinations = () => {
           list="country-options"
           placeholder="Choose or type a country"
           className="p-4 rounded-button border border-border w-fit placeholder:text-[1.4rem] text-[1.4rem]"
-          value={typeCountryName}
+          value={typedCountryName}
           onChange={handleCountryChange}
         />
 
@@ -80,7 +88,10 @@ const Vaccinations = () => {
         {!selectedImmunizationOption ? (
           <div className="mx-auto w-3/4 rounded-xl bg-surface py-16 flex flex-col gap-8 justify-center items-center">
             <h3>No data</h3>
-            <p>Please select an immunization option to see Vaccination data</p>
+            <p>
+              Please select a country and an immunization option to see
+              Vaccination data
+            </p>
           </div>
         ) : (
           <section>
@@ -99,10 +110,17 @@ const Vaccinations = () => {
 
             {!loading && !error && latestRecord && (
               <div>
-                <h2>
-                  Vaccination result for {selectedImmunizationOption.label}
+                <h3>
+                  Vaccination result for {selectedImmunizationOption.label} in{" "}
+                  {typedCountryName}
+                </h3>
+                <p>{latestRecord.indicator.value}</p>
+                <h2 className="text-text-primary">
+                  {latestRecord.value}
+                  {selectedImmunizationOption.unit}
                 </h2>
-                <p className="text-text-primary">{latestRecord.value}</p>
+
+                {/* Render table here */}
               </div>
             )}
           </section>

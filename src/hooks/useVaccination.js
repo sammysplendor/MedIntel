@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { getVaccinationData } from "../api/worldbankApi";
 
-const useVaccination = (countryCode, indicatorCode) => {
+const useVaccination = (countryCode, immunizationCode) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -12,11 +12,15 @@ const useVaccination = (countryCode, indicatorCode) => {
       setLoading(true);
       setError(null);
       try {
-        const data = await getVaccinationData(countryCode, indicatorCode);
+        const response = await getVaccinationData(
+          countryCode,
+          immunizationCode,
+        );
 
-        setData(data);
+        const records = response ?? [];
+        setData(records);
 
-        const latestData = data.find((item) => item.value !== null);
+        const latestData = records?.find((item) => item?.value !== null);
         setLatestRecord(latestData ?? null);
       } catch (error) {
         console.error("Error fetching vaccination:", error);
@@ -25,12 +29,12 @@ const useVaccination = (countryCode, indicatorCode) => {
       }
     };
 
-    if (!countryCode || !indicatorCode) {
+    if (!countryCode || !immunizationCode) {
       return;
     }
 
     fetchVaccinationData();
-  }, [countryCode, indicatorCode]);
+  }, [countryCode, immunizationCode]);
 
   return { data, loading, error, latestRecord };
 };

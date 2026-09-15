@@ -172,14 +172,17 @@ export const getAllIndicatorData = async (indicatorCode) => {
   }
 };
 
-export const getVaccinationData = async (countryCode, indicatorCode) => {
+export const getVaccinationData = async (countryCode, immunizationCode) => {
   try {
+    console.log("Country code:", countryCode);
+    console.log("immunization code:", immunizationCode);
+
     const response = await worldbankApi.get(
-      `/country/${countryCode}/indicator/${indicatorCode}`,
+      `/country/${countryCode}/indicator/${immunizationCode}`,
     );
 
-    console.log("Vaccination Response:", response.data[1]);
-    return response.data[1];
+    console.log("Vaccination Response:", response.data);
+    return response.data?.[1];
   } catch (error) {
     console.error("Error fetching vaccination data:", error);
   }
