@@ -2,7 +2,7 @@
 
 /* ===== Custom Tailwind v4 Theme Configuration ===== */
 @theme {
-  /* --- Brand & Base Colors --- */
+  /* --- Base Colors --- */
   --color-background: var(--color-background);
   --color-surface: var(--color-surface);
   --color-surface-hover: var(--color-surface-hover);

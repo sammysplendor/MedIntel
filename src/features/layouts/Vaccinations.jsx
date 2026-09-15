@@ -3,6 +3,8 @@ import styles from "../../styles/features styles/Countries.module.css";
 import { immunizationOptions } from "../../utils/indicators";
 import { getCountries } from "../../api/worldbankApi";
 import useVaccination from "../../hooks/useVaccination";
+import Table from "../../components/vaccinatonComponents/Table";
+import Footer from "../../components/Footer";
 
 const Vaccinations = () => {
   const [countryList, setCountryList] = useState([]);
@@ -112,20 +114,29 @@ const Vaccinations = () => {
               <div>
                 <h3>
                   Vaccination result for {selectedImmunizationOption.label} in{" "}
-                  {typedCountryName}
+                  <span className="text-primary">{typedCountryName}</span>
                 </h3>
                 <p>{latestRecord.indicator.value}</p>
-                <h2 className="text-text-primary">
+
+                <p className="mt-8">Latest Record:</p>
+                <h1 className="text-primary mx-10">
                   {latestRecord.value}
                   {selectedImmunizationOption.unit}
-                </h2>
+                </h1>
 
-                {/* Render table here */}
+                {/* --- Table of Historical coverage --- */}
+                <Table
+                  data={data}
+                  selectedImmunization={selectedImmunization}
+                />
               </div>
             )}
           </section>
         )}
       </section>
+
+      {/* ===== FOOTER ===== */}
+      <Footer />
     </main>
   );
 };
