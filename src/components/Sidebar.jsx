@@ -3,7 +3,6 @@ import { NavLink } from "react-router-dom";
 import {
   Globe,
   LayoutDashboard,
-  LogOut,
   Newspaper,
   Syringe,
   TrendingUpDownIcon,
@@ -17,7 +16,7 @@ const Sidebar = () => {
   return (
     <nav className={styles.sidebar}>
       <div className={styles.mainTabs}>
-        <NavLink to="/Dashboard" className={getLinkClass} end>
+        <NavLink to="/" className={getLinkClass} end>
           <LayoutDashboard className={styles.tabIcon} /> Dashboard
         </NavLink>
 
@@ -35,12 +34,6 @@ const Sidebar = () => {
 
         <NavLink to="Health_news" className={getLinkClass}>
           <Newspaper className={styles.tabIcon} /> Health News
-        </NavLink>
-      </div>
-
-      <div className={styles.footerTabs}>
-        <NavLink to="Logout" className={getLinkClass}>
-          <LogOut className={styles.tabIcon} /> Logout
         </NavLink>
       </div>
     </nav>

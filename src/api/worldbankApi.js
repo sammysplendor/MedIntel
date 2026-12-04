@@ -144,6 +144,9 @@ export const getGlobalHealthData = async (years) => {
 
 export const getIndicatorHistory = async (countryCode, indicatorCode) => {
   try {
+    console.log("country:", countryCode);
+    console.log("indicator:", indicatorCode);
+
     const response = await worldbankApi.get(
       `/country/${countryCode}/indicator/${indicatorCode}`,
     );

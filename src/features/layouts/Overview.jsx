@@ -7,17 +7,11 @@ import HealthTrends from "../../components/overviewComponents/HealthTrends";
 import Footer from "../../components/Footer";
 
 const Overview = () => {
-  const session = JSON.parse(localStorage.getItem("userSession"));
-
-  const userName = session.name.split(" ")[0] || "Guest";
-
   return (
     <main className="mainContent">
       {/* ========== Header section ========== */}
       <section className={styles.welcomeHeader}>
-        <h4>
-          {getGreeting()}, {userName}
-        </h4>
+        <h4>{getGreeting()} and welcome to MedIntel.</h4>
 
         <div className={styles.heading}>
           <h1>Global Health Overview</h1>
