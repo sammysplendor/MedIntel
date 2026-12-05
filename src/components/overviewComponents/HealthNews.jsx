@@ -1,7 +1,7 @@
 import NewsCard from "./NewsCard";
 import { useState, useEffect } from "react";
 import { getHealthNews } from "../../api/newsApi";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, RefreshCcw } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const HealthNews = () => {
@@ -22,12 +22,22 @@ const HealthNews = () => {
   }, []);
   return (
     <section className="flex flex-col gap-6">
-      <div>
-        <h3>Global Health Intelligence</h3>
-        <p>
-          Latest outbreaks, medical breakthroughs, policy updates, and public
-          health alerts from around the world.
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h3>Global Health Intelligence</h3>
+          <p>
+            Latest outbreaks, medical breakthroughs, policy updates, and public
+            health alerts from around the world.
+          </p>
+        </div>
+
+        <button
+          className="flex items-center justify-center gap-4 text-text-primary text-xl sm:text-2xl px-6 cursor-pointer"
+          onClick={() => window.location.reload()}
+          title="Refresh News"
+        >
+          <RefreshCcw className="w-5 h-5 sm:w-7 sm:h-7" /> Refresh
+        </button>
       </div>
 
       <div className="flex flex-col gap-4">
