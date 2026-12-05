@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { formatPublishedDate } from "../../utils/dateUtils";
 import { getNewsBadge } from "../../utils/badge";
 
@@ -30,12 +30,15 @@ const NewsCard = ({ article }) => {
         <span className="text-text-primary font-bold text-[1.2rem]">
           {article.source.name}
         </span>
-        <span
+        <a
           className="text-primary flex items-center gap-1 text-[1rem] sm:text-[1.4rem] cursor-pointer transition-transform duration-300 hover:translate-x-2"
           title="Read full news"
+          href={article.url}
+          target="blank"
+          rel="noopener noreferrer"
         >
-          Read More <ArrowRight className="w-5 h-5 sm:w-7 sm:h-7" />
-        </span>
+          Read More <ArrowUpRight className="w-5 h-5 sm:w-7 sm:h-7" />
+        </a>
       </div>
     </div>
   );

@@ -2,27 +2,87 @@ import styles from "../styles/components styles/TopNav.module.css";
 import { Link } from "react-router-dom";
 import medintelLogo from "../assets/medintel_logo.png";
 import { Search, User } from "lucide-react";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
+import { Button } from "./ui/button";
 
 const TopNav = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
+
+  const handleSuggestedSearch = (suggestion) => {
+    setSearchQuery(suggestion);
+    setIsSearchOpen(false);
+  };
+
   return (
-    <nav className={styles.topNav}>
-      <Link to="">
-        <img src={medintelLogo} alt="MedIntel logo" width={150} />
-      </Link>
+    <>
+      <nav className={styles.topNav}>
+        <Link to="">
+          <img src={medintelLogo} alt="MedIntel logo" width={150} />
+        </Link>
 
-      <div className={styles.searchBar}>
-        <Search className={styles.searchIcon} />{" "}
-        <input
-          type="text"
-          className="searchInput"
-          placeholder="Search here..."
-        />
-      </div>
+        <div className={styles.searchBar} onClick={() => setIsSearchOpen(true)}>
+          <Search className={styles.searchIcon} /> <span>Search</span>
+        </div>
+      </nav>
 
-      <Link to="">
-        <User className={styles.avatar} />
-      </Link>
-    </nav>
+      <Dialog open={isSearchOpen} onOpenChange={setIsSearchOpen}>
+        <DialogContent
+          className="bg-background sm:max-w-5xl text-text-primary p-8 border border-border"
+          onCloseAutoFocus={(e) => e.preventDefault()}
+        >
+          <div className="w-full flex items-center gap-6 mt-4 border border-border rounded-xl px-4">
+            <Search className={styles.searchIcon} />{" "}
+            <input
+              type="text"
+              className="border border-none px-0"
+              placeholder="Search health news, countries, indicators..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              autoFocus
+            />
+          </div>
+
+          <DialogHeader>
+            <DialogTitle className={"text-2xl sm:text-3xl"}>
+              Suggested Searches
+            </DialogTitle>
+          </DialogHeader>
+          <div className="flex justify-start gap-6 py-4">
+            <Button
+              variant="outline"
+              onClick={() => handleSuggestedSearch("Malaria")}
+              className="border border-border bg-transparent text-text-primary text-lg px-6 py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
+            >
+              Malaria
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => handleSuggestedSearch("Nigeria")}
+              className="border border-border bg-transparent text-text-primary text-lg px-6 py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
+            >
+              Nigeria
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => handleSuggestedSearch("Life Expectancy")}
+              className="border border-border bg-transparent text-text-primary text-lg px-6 py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
+            >
+              Life Expectancy
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => handleSuggestedSearch("Cancer")}
+              className="border border-border bg-transparent text-text-primary text-lg px-6 py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
+            >
+              Cancer
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 
