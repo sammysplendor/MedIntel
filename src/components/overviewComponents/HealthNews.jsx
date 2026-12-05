@@ -1,13 +1,17 @@
 import NewsCard from "./NewsCard";
 import { useState, useEffect } from "react";
 import { getHealthNews } from "../../api/newsApi";
+import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const HealthNews = () => {
+  const navigate = useNavigate();
+
   const [news, setNews] = useState([]);
 
   useEffect(() => {
     const fetchNews = async () => {
-      const newsArticles = await getHealthNews();
+      const newsArticles = await getHealthNews(3);
 
       console.log("Full newsApi response:", newsArticles);
 
@@ -30,6 +34,17 @@ const HealthNews = () => {
         {news?.map((article) => (
           <NewsCard key={article.id} article={article} />
         ))}
+      </div>
+
+      <div>
+        <button
+          className="w-full rounded-xl border border-border text-2xl text-text-primary hover:bg-primary p-4 cursor-pointer"
+          onClick={() => navigate("/Health_News")}
+        >
+          <span className="inline-flex items-center gap-4 animate-shift-right">
+            More News <ArrowRight className="w-5 h-5 sm:w-7 sm:h-7" />
+          </span>
+        </button>
       </div>
     </section>
   );

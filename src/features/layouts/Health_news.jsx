@@ -9,7 +9,7 @@ const Health_News = () => {
 
   useEffect(() => {
     const fetchHealthNews = async () => {
-      const newsData = await getHealthNews();
+      const newsData = await getHealthNews(10);
 
       console.log("HEALTH NEWS API RESPOSE:", newsData);
 

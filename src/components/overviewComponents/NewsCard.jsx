@@ -31,10 +31,10 @@ const NewsCard = ({ article }) => {
           {article.source.name}
         </span>
         <span
-          className="text-primary flex items-center gap-1 text-[1.4rem] cursor-pointer transition-transform duration-300 hover:translate-x-2"
+          className="text-primary flex items-center gap-1 text-[1rem] sm:text-[1.4rem] cursor-pointer transition-transform duration-300 hover:translate-x-2"
           title="Read full news"
         >
-          Read More <ArrowRight />
+          Read More <ArrowRight className="w-5 h-5 sm:w-7 sm:h-7" />
         </span>
       </div>
     </div>

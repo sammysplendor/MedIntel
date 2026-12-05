@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+@keyframes shift-right-loop {
+  0% {
+    transform: translateX(-12px);
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(12px);
+    opacity: 0;
+  }
+}
+
 /* ===== Custom Tailwind v4 Theme Configuration ===== */
 @theme {
   /* --- Base Colors --- */
@@ -34,9 +48,10 @@
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-glow: var(--shadow-glow);
-}
 
-/* ===== Global styles ===== */
+  /* --- Animation --- */
+  --animate-shift-right: shift-right-loop 1.4s ease-in-out infinite;
+}
 
 @layer base {
   * {

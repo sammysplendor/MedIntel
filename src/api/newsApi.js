@@ -1,7 +1,8 @@
 import { newsApi } from "./axiosInstance";
 
-export const getHealthNews = async () => {
-  const cachedNews = JSON.parse(localStorage.getItem("health_news"));
+export const getHealthNews = async (limit = 10) => {
+  const CACHE_KEY = `health_news_${limit}`;
+  const cachedNews = JSON.parse(localStorage.getItem(CACHE_KEY));
 
   const TEN_MINUTES = 10 * 60 * 1000;
 
@@ -14,11 +15,11 @@ export const getHealthNews = async () => {
       params: {
         category: "health",
         lang: "en",
-        max: 10,
+        max: limit,
       },
     });
     localStorage.setItem(
-      "health_news",
+      CACHE_KEY,
       JSON.stringify({
         timestamp: Date.now(),
         data: response.data,
