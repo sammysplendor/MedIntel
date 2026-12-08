@@ -1,7 +1,7 @@
 import styles from "../styles/components styles/TopNav.module.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import medintelLogo from "../assets/medintel_logo.png";
-import { Search, User } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
@@ -11,9 +11,23 @@ const TopNav = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
 
+  const navigate = useNavigate();
+
   const handleSuggestedSearch = (suggestion) => {
     setSearchQuery(suggestion);
     setIsSearchOpen(false);
+
+    navigate(`/Search_Result?q=${encodeURIComponent(suggestion)}`);
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const query = searchQuery.trim();
+    if (!query) return;
+
+    setIsSearchOpen(false);
+
+    navigate(`/Search_Result?q=${encodeURIComponent(query)}`);
   };
 
   return (
@@ -33,7 +47,10 @@ const TopNav = () => {
           className="bg-background sm:max-w-5xl text-text-primary p-8 border border-border"
           onCloseAutoFocus={(e) => e.preventDefault()}
         >
-          <div className="w-full flex items-center gap-6 mt-4 border border-border rounded-xl px-4">
+          <form
+            onSubmit={handleSearch}
+            className="w-full flex items-center gap-6 mt-4 border border-border rounded-xl px-4"
+          >
             <Search className={styles.searchIcon} />{" "}
             <input
               type="text"
@@ -43,7 +60,10 @@ const TopNav = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               autoFocus
             />
-          </div>
+            <Button type="submit" className={"cursor-pointer"}>
+              Search
+            </Button>
+          </form>
 
           <DialogHeader>
             <DialogTitle className={"text-2xl sm:text-3xl"}>

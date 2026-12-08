@@ -6,6 +6,7 @@ import Countries from "../features/layouts/Countries";
 import Vaccinations from "../features/layouts/Vaccinations";
 import Health_news from "../features/layouts/Health_news";
 import { Toaster } from "sonner";
+import SeachResult from "@/features/layouts/Search_Result";
 
 const AppRoutes = () => {
   return (
@@ -17,6 +18,7 @@ const AppRoutes = () => {
           <Route path="Countries" element={<Countries />} />
           <Route path="Vaccinations" element={<Vaccinations />} />
           <Route path="Health_news" element={<Health_news />} />
+          <Route path="Search_Result" element={<SeachResult />} />
         </Route>
       </Routes>
 
