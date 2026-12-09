@@ -17,8 +17,8 @@ export const searchCountries = async (query) => {
     return countries
       .filter(
         (country) =>
-          country.region.value !== "Aggregate" &&
-          country.name.toLowerCase().includes(searchTerm),
+          country.region.value !== "Aggregates" &&
+          country?.name?.toLowerCase().includes(searchTerm),
       )
       .slice(0, 10);
   } catch (error) {
@@ -31,11 +31,11 @@ export const searchCountries = async (query) => {
 export const searchIndicators = (query) => {
   const allIndicators = [...indicatorOptions, ...immunizationOptions];
 
-  const searchTerm = query.toLowerCase();
+  const searchTerm = query?.toLowerCase();
 
   return allIndicators.filter((indicator) => {
     return (
-      indicator.label.toLowerCase().includes(searchTerm) ||
+      indicator?.label?.toLowerCase().includes(searchTerm) ||
       indicator.description.toLowerCase().includes(searchTerm) ||
       indicator.code.toLowerCase().includes(searchTerm)
     );
@@ -54,7 +54,7 @@ export const searchHealthNews = async (query) => {
         q: query?.trim(),
         lang: "en",
         max: 5,
-        sortby: "PublishedAt",
+        sortby: "publishedAt",
       },
     });
     console.log("NEWS DATA:", response.data);

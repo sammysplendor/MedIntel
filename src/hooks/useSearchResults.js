@@ -12,24 +12,29 @@ export const useSearchResults = (query) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    console.log("SEARCH QUERY RECIEVED:", query);
     const fetchSearchResults = async () => {
       try {
         setIsLoading(true);
 
         const [countryResults, indicatorResults, newsResults] =
           await Promise.allSettled([
-            searchCountries(),
-            searchIndicators(),
-            searchHealthNews(),
+            searchCountries(query),
+            searchIndicators(query),
+            searchHealthNews(query),
           ]);
 
         console.log("COUNTRIES:", countryResults);
         console.log("INDICATORS:", indicatorResults);
         console.log("HEALTH NEWS:", newsResults);
 
-        setCountries(countryResults);
-        setIndicators(indicatorResults);
-        setNews(newsResults);
+        setCountries(
+          countryResults.status === "fulfilled" ? countryResults.value : [],
+        );
+        setIndicators(
+          indicatorResults.status === "fulfilled" ? indicatorResults.value : [],
+        );
+        setNews(newsResults.status === "fulfilled" ? newsResults.value : []);
       } catch (error) {
         console.log("SEARCH ERROR:", error);
       } finally {
@@ -46,5 +51,5 @@ export const useSearchResults = (query) => {
     { label: "News", value: "news" },
   ];
 
-  return { countries, indicators, news, tabs };
+  return { countries, indicators, news, tabs, isLoading };
 };

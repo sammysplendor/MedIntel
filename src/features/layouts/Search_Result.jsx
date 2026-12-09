@@ -10,7 +10,8 @@ const SeachResult = () => {
 
   const [activeTab, setActiveTab] = useState("all");
 
-  const { newsResults, tabs } = useSearchResults();
+  const { countries, indicators, news, tabs, isLoading } =
+    useSearchResults(query);
 
   return (
     <main className="mainContent">
@@ -26,7 +27,7 @@ const SeachResult = () => {
       {/* SEARCH CATEGORIES */}
       <section>
         <h3 className="mb-8">
-          Search results for <strong className="text-primary">{query}</strong>
+          Showing results for <strong className="text-primary">{query}</strong>
         </h3>
         <div className="flex items-center gap-8 sm:gap-16 overflow-x-auto">
           {tabs.map((tab) => (
@@ -41,6 +42,8 @@ const SeachResult = () => {
           ))}
         </div>
       </section>
+
+      {/* SEARCH RESULTS DISPLAY */}
     </main>
   );
 };
