@@ -1,30 +1,45 @@
 import styles from "../../styles/features styles/Countries.module.css";
-import { searchHealthNews } from "@/api/searchApi";
-import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useSearchResults } from "@/hooks/useSearchResults";
 
 const SeachResult = () => {
   const [searchParams] = useSearchParams();
-
   const query = searchParams.get("q");
 
-  useEffect(() => {
-    const fetchHealthNews = async () => {
-      const news = await searchHealthNews(query);
+  const [activeTab, setActiveTab] = useState("all");
 
-      console.log("HEALTH NEWS:", news);
-    };
-    fetchHealthNews();
-  }, [query]);
+  const { newsResults, tabs } = useSearchResults();
 
   return (
     <main className="mainContent">
+      {/* HEADER */}
       <section className={styles.pageHeader}>
         <h1>Search Results</h1>
-
         <p>
-          Discover relevant healthcare news and insights from trusted sources.
+          Find health information, explore global health indicators, discover
+          countries and stay informed with the latest health news.
         </p>
+      </section>
+
+      {/* SEARCH CATEGORIES */}
+      <section>
+        <h3 className="mb-8">
+          Search results for <strong className="text-primary">{query}</strong>
+        </h3>
+        <div className="flex items-center gap-8 sm:gap-16 overflow-x-auto">
+          {tabs.map((tab) => (
+            <Button
+              key={tab.value}
+              variant={activeTab === tab.value ? "default" : "outline"}
+              onClick={() => setActiveTab(tab.value)}
+              className="text-xl sm:text-2xl rounded-full text-white p-8"
+            >
+              {tab.label}
+            </Button>
+          ))}
+        </div>
       </section>
     </main>
   );
