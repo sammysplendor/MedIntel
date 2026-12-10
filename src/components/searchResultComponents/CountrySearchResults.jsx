@@ -1,46 +1,59 @@
 import { useSearchResults } from "@/hooks/useSearchResults";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "../ui/card";
-import { Globe } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const CountrySearchResults = ({ query }) => {
   const { countries, isLoading } = useSearchResults(query);
 
   return (
-    <section className="w-full border border-border flex flex-col gap-6">
+    <section className="w-full flex flex-col gap-6">
       <div>
         <h3 className="text-text-primary">Countries ({countries.length})</h3>
-        <p className="text-text-secondary mt-4">
+        <p className="text-text-secondary">
           Explore countries and discover their health statistics and development
           indicators.
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-6">
+      <div>
         {isLoading ? (
           <p className="text-center text-4xl mt-16">
             Loading Country Results...
           </p>
         ) : (
-          <div>
+          <div className="grid sm:grid-cols-2 gap-6 p-4">
             {countries.map((country) => (
-              <Card key={country.id || country.iso2Code}>
+              <Card
+                key={country.id || country.iso2Code}
+                className="bg-surface border hover:border-primary p-6"
+              >
                 <CardHeader>
-                  <CardTitle className="flex items-center justify-start gap-8">
-                    <span className="p-4 sm:p-6 rounded-full bg-surface-hover text-primary">
+                  <CardTitle className="flex items-center justify-start gap-8 text-xl sm:text-2xl">
+                    <span className="p-2 sm:p-4 rounded-full bg-surface-hover text-primary">
                       <Globe className="w-5 h-5 sm:w-6 sm:h-6" />
                     </span>{" "}
-                    {country.name}
+                    {country.name} ({country.id})
                   </CardTitle>
                 </CardHeader>
 
                 <CardContent>
-                  <CardDescription>{country.region.value}</CardDescription>
+                  <CardDescription className="text-lg sm:text-xl text-text-secondary">
+                    {country.region.value}
+                  </CardDescription>
+                  <Link>
+                    <CardAction className="mt-6 text-text-primary text-xl w-full flex justify-start items-center gap-4">
+                      Explore health data of {country.name}{" "}
+                      <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                    </CardAction>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
