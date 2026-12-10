@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSearchResults } from "@/hooks/useSearchResults";
+import CountrySearchResults from "@/components/searchResultComponents/countrySearchResults";
 
 const SeachResult = () => {
   const [searchParams] = useSearchParams();
@@ -44,6 +45,7 @@ const SeachResult = () => {
       </section>
 
       {/* SEARCH RESULTS DISPLAY */}
+      <CountrySearchResults query={query} />
     </main>
   );
 };

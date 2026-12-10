@@ -12,6 +12,8 @@ export const searchCountries = async (query) => {
 
     const countries = response.data[1] ?? [];
 
+    console.log("TOTAL COUNTRIES RECEIVED:", countries.length);
+
     const searchTerm = query?.toLowerCase();
 
     return countries
@@ -31,11 +33,13 @@ export const searchCountries = async (query) => {
 export const searchIndicators = (query) => {
   const allIndicators = [...indicatorOptions, ...immunizationOptions];
 
+  console.log("TOTAL INDICATORS:", allIndicators.length);
+
   const searchTerm = query?.toLowerCase();
 
   return allIndicators.filter((indicator) => {
     return (
-      indicator?.label?.toLowerCase().includes(searchTerm) ||
+      indicator.label.toLowerCase().includes(searchTerm) ||
       indicator.description.toLowerCase().includes(searchTerm) ||
       indicator.code.toLowerCase().includes(searchTerm)
     );
