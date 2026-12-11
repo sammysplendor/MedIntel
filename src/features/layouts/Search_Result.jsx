@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSearchResults } from "@/hooks/useSearchResults";
 import CountrySearchResults from "@/components/searchResultComponents/countrySearchResults";
+import IndicatorSearchResults from "@/components/searchResultComponents/IndicatorSearchResults";
+import { Separator } from "@/components/ui/separator";
 
 const SeachResult = () => {
   const [searchParams] = useSearchParams();
@@ -11,8 +13,7 @@ const SeachResult = () => {
 
   const [activeTab, setActiveTab] = useState("all");
 
-  const { countries, indicators, news, tabs, isLoading } =
-    useSearchResults(query);
+  const { news, tabs, isLoading } = useSearchResults(query);
 
   return (
     <main className="mainContent">
@@ -46,6 +47,10 @@ const SeachResult = () => {
 
       {/* SEARCH RESULTS DISPLAY */}
       <CountrySearchResults query={query} />
+
+      <Separator />
+
+      <IndicatorSearchResults query={query} />
     </main>
   );
 };
