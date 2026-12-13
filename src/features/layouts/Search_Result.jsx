@@ -76,7 +76,10 @@ const SeachResult = () => {
       )}
 
       {activeTab === "news" && (
-        <NewsSearchResults news={news} isLoading={isLoading} />
+        <>
+          <NewsSearchResults news={news} isLoading={isLoading} />
+          <br />
+        </>
       )}
     </main>
   );

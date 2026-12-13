@@ -1,6 +1,19 @@
 import { newsApi, worldbankApi } from "./axiosInstance";
 import { immunizationOptions, indicatorOptions } from "@/utils/indicators";
 
+// GNEWS REQUEST MANAGEMENT
+
+const newsCache = new Map();
+const inFlightRequests = new Map();
+
+let requestQueue = Promise.resolve();
+let lastRequestTime = 0;
+
+const NEWS_CACHE_DURATION = 5 * 60 * 1000;
+const MIN_REQUEST_INTERVAL = 1200;
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 // ===== COUNTRY SEARCH
 export const searchCountries = async (query) => {
   try {
@@ -47,27 +60,90 @@ export const searchIndicators = (query) => {
 };
 
 // ===== HEALTH NEWS SEARCH
+
 export const searchHealthNews = async (query) => {
-  if (!query?.trim()) {
-    return [];
+  const searchTerm = query?.trim().toLowerCase();
+
+  if (!searchTerm) return [];
+
+  // CHECK CACHE
+  const cachedResult = newsCache.get(searchTerm);
+
+  if (cachedResult && Date.now() < cachedResult.expiry) {
+    console.log("GNEWS CACHE HIT:", searchTerm);
+    return cachedResult.data;
   }
 
-  try {
-    const response = await newsApi.get("/search", {
-      params: {
-        q: query?.trim(),
-        lang: "en",
-        max: 5,
-        sortby: "publishedAt",
-      },
-    });
-    console.log("NEWS DATA:", response.data);
+  // CHECK FOR EXISTING REQUEST
+  if (inFlightRequests.has(searchTerm)) {
+    console.log("GNEWS REQUEST ALREADY IN PROGRESS:", searchTerm);
+    return inFlightRequests.get(searchTerm);
+  }
 
-    return response.data.articles;
-  } catch (error) {
-    console.log(
-      "ERROR SEARCHING HEALTH NEWS:",
-      error.response.data || error.message,
-    );
+  // ADD REQUEST TO QUEUE
+  const requestPromise = requestQueue.then(async () => {
+    const elapsedTime = Date.now() - lastRequestTime;
+    const remainingTime = MIN_REQUEST_INTERVAL - elapsedTime;
+
+    if (remainingTime > 0) {
+      await wait(remainingTime);
+    }
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      lastRequestTime = Date.now();
+
+      try {
+        const response = await newsApi.get("/search", {
+          params: {
+            q: searchTerm,
+            lang: "en",
+            max: 5,
+            sortby: "publishedAt",
+          },
+        });
+
+        const articles = response.data.articles ?? [];
+
+        // SAVE SUCCESSFUL RESULTS TO CACHE
+        newsCache.set(searchTerm, {
+          data: articles,
+          expiry: Date.now() + NEWS_CACHE_DURATION,
+        });
+
+        return articles;
+      } catch (error) {
+        if (error.response?.status === 429 && attempt < 2) {
+          const retryDelay = 1000 * Math.pow(2, attempt);
+
+          console.log(
+            `GNEWS RATE LIMITED. Retrying in ${retryDelay / 1000}s...`,
+          );
+
+          await wait(retryDelay);
+          continue;
+        }
+
+        console.error(
+          "GNEWS SEARCH ERROR:",
+          error.response?.data || error.message,
+        );
+
+        throw error;
+      }
+    }
+  });
+
+  // Keep the queue operational if a request fails
+  requestQueue = requestPromise.then(
+    () => undefined,
+    () => undefined,
+  );
+
+  inFlightRequests.set(searchTerm, requestPromise);
+
+  try {
+    return await requestPromise;
+  } finally {
+    inFlightRequests.delete(searchTerm);
   }
 };

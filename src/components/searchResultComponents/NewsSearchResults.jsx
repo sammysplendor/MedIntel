@@ -42,11 +42,11 @@ const NewsSearchResults = ({ news, isLoading }) => {
             </CardHeader>
             <CardContent className="text-center">
               <CardTitle className="text-2xl sm:text-3xl mb-4">
-                No matching indicators
+                No matching health news
               </CardTitle>
               <CardDescription className="text-lg sm:text-xl">
-                We couldn't find any health indicators matching your search. Try
-                a different health metric or keyword.
+                We couldn't find any health articles related to your search. Try
+                another keyword to discover more stories.
               </CardDescription>
             </CardContent>
           </Card>
