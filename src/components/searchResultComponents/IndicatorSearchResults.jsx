@@ -1,4 +1,3 @@
-import { useSearchResults } from "@/hooks/useSearchResults";
 import {
   Card,
   CardAction,
@@ -10,9 +9,7 @@ import {
 import { Link } from "react-router-dom";
 import { ChartNoAxesCombined, ArrowRight } from "lucide-react";
 
-const IndicatorSearchResults = ({ query }) => {
-  const { indicators, isLoading } = useSearchResults(query);
-
+const IndicatorSearchResults = ({ indicators, isLoading }) => {
   return (
     <section className="w-full flex flex-col gap-6">
       <div>

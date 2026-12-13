@@ -1,4 +1,3 @@
-import { useSearchResults } from "@/hooks/useSearchResults";
 import {
   Card,
   CardContent,
@@ -9,9 +8,7 @@ import {
 import NewsCard from "../overviewComponents/NewsCard";
 import { Newspaper } from "lucide-react";
 
-const NewsSearchResults = ({ query }) => {
-  const { news, isLoading } = useSearchResults(query);
-
+const NewsSearchResults = ({ news, isLoading }) => {
   return (
     <section className="w-full flex flex-col gap-6">
       <div>

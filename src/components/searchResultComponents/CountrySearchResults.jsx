@@ -1,4 +1,3 @@
-import { useSearchResults } from "@/hooks/useSearchResults";
 import {
   Card,
   CardAction,
@@ -10,9 +9,7 @@ import {
 import { ArrowRight, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const CountrySearchResults = ({ query }) => {
-  const { countries, isLoading } = useSearchResults(query);
-
+const CountrySearchResults = ({ countries, isLoading }) => {
   return (
     <section className="w-full flex flex-col gap-6">
       <div>

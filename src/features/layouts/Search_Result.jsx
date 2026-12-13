@@ -14,7 +14,8 @@ const SeachResult = () => {
 
   const [activeTab, setActiveTab] = useState("all");
 
-  const { tabs } = useSearchResults(query);
+  const { countries, indicators, news, tabs, isLoading } =
+    useSearchResults(query);
 
   return (
     <main className="mainContent">
@@ -38,7 +39,7 @@ const SeachResult = () => {
               key={tab.value}
               variant={activeTab === tab.value ? "default" : "outline"}
               onClick={() => setActiveTab(tab.value)}
-              className="text-xl sm:text-2xl rounded-full text-white p-8"
+              className="text-xl sm:text-2xl rounded-full text-white p-8 cursor-pointer"
             >
               {tab.label}
             </Button>
@@ -47,17 +48,36 @@ const SeachResult = () => {
       </section>
 
       {/* SEARCH RESULTS DISPLAY */}
-      <CountrySearchResults query={query} />
+      {activeTab === "all" && (
+        <>
+          <CountrySearchResults countries={countries} isLoading={isLoading} />
 
-      <Separator />
+          <Separator />
 
-      <IndicatorSearchResults query={query} />
+          <IndicatorSearchResults
+            indicators={indicators}
+            isLoading={isLoading}
+          />
 
-      <Separator />
+          <Separator />
 
-      <NewsSearchResults query={query} />
+          <NewsSearchResults news={news} isLoading={isLoading} />
 
-      <Separator />
+          <Separator />
+        </>
+      )}
+
+      {activeTab === "country" && (
+        <CountrySearchResults countries={countries} isLoading={isLoading} />
+      )}
+
+      {activeTab === "indicators" && (
+        <IndicatorSearchResults indicators={indicators} isLoading={isLoading} />
+      )}
+
+      {activeTab === "news" && (
+        <NewsSearchResults news={news} isLoading={isLoading} />
+      )}
     </main>
   );
 };
