@@ -30,7 +30,7 @@ const IndicatorSearchResults = ({ query }) => {
           <p className="text-center text-4xl mt-16">
             Loading Indicator Results. Please wait...
           </p>
-        ) : (
+        ) : indicators.length > 0 ? (
           <div className="grid sm:grid-cols-2 gap-6 p-4">
             {indicators.map((indicator) => (
               <Card
@@ -66,6 +66,26 @@ const IndicatorSearchResults = ({ query }) => {
               </Card>
             ))}
           </div>
+        ) : (
+          // ----- Empty State ----- //
+          <Card className="bg-surface border border-border p-6 w-full">
+            <CardHeader>
+              <CardTitle className="flex justify-center items-center w-full mb-4">
+                <span className="p-2 sm:p-4 rounded-full bg-surface-hover text-primary">
+                  <ChartNoAxesCombined className="w-5 h-5 sm:w-6 sm:h-6" />
+                </span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="text-center">
+              <CardTitle className="text-2xl sm:text-3xl mb-4">
+                No matching indicators
+              </CardTitle>
+              <CardDescription className="text-lg sm:text-xl">
+                We couldn't find any health indicators matching your search. Try
+                a different health metric or keyword.
+              </CardDescription>
+            </CardContent>
+          </Card>
         )}
       </div>
     </section>

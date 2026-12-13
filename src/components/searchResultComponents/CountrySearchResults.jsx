@@ -46,7 +46,7 @@ const CountrySearchResults = ({ query }) => {
 
                 <CardContent>
                   <CardDescription className="text-lg sm:text-xl text-text-secondary">
-                    {country.region.value}
+                    Region: {country.region.value}
                   </CardDescription>
                   <Link to="" className="group inline-block">
                     <CardAction className="mt-6 text-text-primary hover:text-primary text-xl w-full flex justify-start items-center gap-4 transition-transform duration-200 ease-out group-hover:translate-x-1.5">
@@ -61,12 +61,12 @@ const CountrySearchResults = ({ query }) => {
         ) : (
           // ----- Empty State ----- //
           <Card className="bg-surface border border-border p-6 w-full">
-            <CardHeader className="text-center">
-              <div className="w-fit">
+            <CardHeader>
+              <CardTitle className="flex justify-center items-center w-full mb-4">
                 <span className="p-2 sm:p-4 rounded-full bg-surface-hover text-primary">
                   <Globe className="w-5 h-5 sm:w-6 sm:h-6" />
                 </span>
-              </div>
+              </CardTitle>
             </CardHeader>
             <CardContent className="text-center">
               <CardTitle className="text-2xl sm:text-3xl mb-4">
