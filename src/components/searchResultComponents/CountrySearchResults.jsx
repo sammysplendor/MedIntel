@@ -45,7 +45,10 @@ const CountrySearchResults = ({ countries, isLoading }) => {
                   <CardDescription className="text-lg sm:text-xl text-text-secondary">
                     Region: {country.region.value}
                   </CardDescription>
-                  <Link to="" className="group inline-block">
+                  <Link
+                    to={`/Countries/${country.id}`}
+                    className="group inline-block"
+                  >
                     <CardAction className="mt-6 text-text-primary hover:text-primary text-xl w-full flex justify-start items-center gap-4 transition-transform duration-200 ease-out group-hover:translate-x-1.5">
                       Explore health data of {country.name}{" "}
                       <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 transition-transform duration-200 ease-out group-hover:translate-x-1" />

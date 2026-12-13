@@ -78,17 +78,27 @@ export const getCountryHealthData = async (countryCode, countryName) => {
       ]);
 
     const getLatestRecord = (records) => {
-      return records.find((item) => item.value !== null)?.value ?? "N/A";
+      const latestRecord = records
+        .filter((item) => item.value !== null)
+        .sort((a, b) => Number(b.date) - Number(a.date))[0];
+
+      return latestRecord
+        ? {
+            value: latestRecord.value,
+            year: latestRecord.date,
+          }
+        : { value: null, year: null };
     };
 
     return {
       name: countryName,
-      population: getLatestRecord(populationResponse.data[1]),
-      lifeExpectancy: getLatestRecord(lifeResponse.data[1]),
-      healthExpenditure: getLatestRecord(healthResponse.data[1]),
+      population: getLatestRecord(populationResponse.data[1] ?? []),
+      lifeExpectancy: getLatestRecord(lifeResponse.data[1] ?? []),
+      healthExpenditure: getLatestRecord(healthResponse.data[1] ?? []),
     };
   } catch (error) {
     console.error("Error fetching country health data:", error);
+    throw error;
   }
 };
 

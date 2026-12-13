@@ -25,8 +25,6 @@ export const searchCountries = async (query) => {
 
     const countries = response.data[1] ?? [];
 
-    console.log("TOTAL COUNTRIES RECEIVED:", countries.length);
-
     const searchTerm = query?.toLowerCase();
 
     return countries
@@ -45,8 +43,6 @@ export const searchCountries = async (query) => {
 // ===== INDICATOR SEARCH
 export const searchIndicators = (query) => {
   const allIndicators = [...indicatorOptions, ...immunizationOptions];
-
-  console.log("TOTAL INDICATORS:", allIndicators.length);
 
   const searchTerm = query?.toLowerCase();
 
@@ -70,13 +66,11 @@ export const searchHealthNews = async (query) => {
   const cachedResult = newsCache.get(searchTerm);
 
   if (cachedResult && Date.now() < cachedResult.expiry) {
-    console.log("GNEWS CACHE HIT:", searchTerm);
     return cachedResult.data;
   }
 
   // CHECK FOR EXISTING REQUEST
   if (inFlightRequests.has(searchTerm)) {
-    console.log("GNEWS REQUEST ALREADY IN PROGRESS:", searchTerm);
     return inFlightRequests.get(searchTerm);
   }
 

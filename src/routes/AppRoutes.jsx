@@ -3,10 +3,11 @@ import MainLayout from "../features/layouts/Dashboard";
 import Overview from "../features/layouts/Overview";
 import Health_Analytics from "../features/layouts/Health_Analytics";
 import Countries from "../features/layouts/Countries";
+import CountryDetails from "../features/layouts/CountryDetails";
 import Vaccinations from "../features/layouts/Vaccinations";
 import Health_news from "../features/layouts/Health_news";
-import { Toaster } from "sonner";
 import SeachResult from "@/features/layouts/Search_Result";
+import { Toaster } from "sonner";
 
 const AppRoutes = () => {
   return (
@@ -16,6 +17,7 @@ const AppRoutes = () => {
           <Route index element={<Overview />} />
           <Route path="Health_Analytics" element={<Health_Analytics />} />
           <Route path="Countries" element={<Countries />} />
+          <Route path="Countries/:countryCode" element={<CountryDetails />} />
           <Route path="Vaccinations" element={<Vaccinations />} />
           <Route path="Health_news" element={<Health_news />} />
           <Route path="Search_Result" element={<SeachResult />} />
