@@ -1,19 +1,26 @@
 import styles from "../../styles/features styles/Health_Analytics.module.css";
-import Footer from "../../components/Footer";
+import { useSearchParams } from "react-router-dom";
 import { indicatorOptions } from "../../utils/indicators";
 import { getCountries } from "../../api/worldbankApi";
 import { useEffect, useState } from "react";
 import InfoCard from "../../components/healthAnalyticsComponents/InfoCard";
 import useHealthAnalytics from "../../hooks/useHealthAnalytics";
 import TrendChart from "../../components/healthAnalyticsComponents/TrendChart";
+import Footer from "../../components/Footer";
 
 const Health_Analytics = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const indicatorFromUrl = searchParams.get("indicator");
+
   // ===== Setting states
   const [countryList, setCountryList] = useState([]);
   const [typedCountryName, setTypedCountryName] = useState("");
   const [selectedCountryCode, setSelectedCountryCode] = useState("");
-  const [selectedIndicator, setSelectedIndicator] = useState(
-    indicatorOptions[0].code,
+
+  const selectedIndicator = indicatorOptions.find(
+    (indicator) =>
+      indicator.code === indicatorFromUrl ||
+      indicator.value === indicatorFromUrl,
   );
 
   const { error, loading, records, latestRecord } = useHealthAnalytics(
@@ -35,10 +42,11 @@ const Health_Analytics = () => {
 
   // ===== Handle selectors
   const handleIndicator = (e) => {
-    const selected = indicatorOptions.find(
-      (indicator) => indicator.value === e.target.value,
-    );
-    setSelectedIndicator(selected);
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      params.set("indicator", e.target.value);
+      return params;
+    });
   };
 
   const handleCountryChange = (e) => {
@@ -76,13 +84,16 @@ const Health_Analytics = () => {
         <select
           className={styles.selector}
           name="indicator"
-          value={selectedIndicator.code}
+          value={selectedIndicator.value ?? selectedIndicator.code}
           onChange={handleIndicator}
         >
           <option value="Indicator">Indicator</option>
 
           {indicatorOptions.map((option) => (
-            <option key={option.value} value={option.value}>
+            <option
+              key={option.code ?? option.value}
+              value={option.value ?? option.code}
+            >
               {option.label}
             </option>
           ))}
