@@ -24,10 +24,6 @@ export const useSearchResults = (query) => {
             searchHealthNews(query),
           ]);
 
-        console.log("COUNTRIES:", countryResults);
-        console.log("INDICATORS:", indicatorResults);
-        console.log("HEALTH NEWS:", newsResults);
-
         setCountries(
           countryResults.status === "fulfilled" ? countryResults.value : [],
         );

@@ -25,7 +25,7 @@ const TrendChart = ({
   return (
     <section>
       <div>
-        <h2>{indicatorOptions.label} Trend</h2>
+        <h2>{indicatorOptions?.label} Trend</h2>
         <p>Historical trend for {countryName || "the selected country"}</p>
       </div>
 

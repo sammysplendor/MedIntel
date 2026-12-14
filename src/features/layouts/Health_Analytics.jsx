@@ -84,7 +84,7 @@ const Health_Analytics = () => {
         <select
           className={styles.selector}
           name="indicator"
-          value={selectedIndicator.value ?? selectedIndicator.code}
+          value={selectedIndicator?.value ?? selectedIndicator?.code}
           onChange={handleIndicator}
         >
           <option value="Indicator">Indicator</option>
