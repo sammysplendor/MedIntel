@@ -127,7 +127,13 @@ export const getGlobalHealthData = async (years) => {
     const healthData = healthResponse.data[1];
     const infantMortalityData = infantMortalityResponse.data[1];
 
-    const chartData = lifeData.map((item) => {
+    console.log("RAW LIFE RESPONSE:", lifeResponse.data);
+    console.log("RESPONSE TYPE:", typeof lifeResponse.data);
+    console.log("IS ARRAY:", Array.isArray(lifeResponse.data));
+
+    console.log("LIFE DATA:", lifeData);
+
+    const chartData = lifeData?.map((item) => {
       const year = item.date;
 
       const healthItem = healthData.find((h) => h.date === year);

@@ -10,6 +10,7 @@ import { useState } from "react";
 import useCountriesDetails from "../../hooks/useCountriesDetails";
 import { getCountryHealthData } from "../../api/worldbankApi";
 import { Tooltip } from "react-tooltip";
+import { toast } from "sonner";
 
 const WorldMap = () => {
   const [hoveredCountry, setHoveredCountry] = useState("");
@@ -26,6 +27,7 @@ const WorldMap = () => {
 
     if (!country) {
       console.log("Country not found");
+      toast.error("Country not found.");
       return;
     }
 
@@ -113,23 +115,23 @@ const WorldMap = () => {
             Population:{" "}
             <span>
               {selectedCountry
-                ? selectedCountry?.population?.toLocaleString()
+                ? Number(selectedCountry.population?.value).toLocaleString()
                 : "--"}
             </span>
           </p>
           <p>
             Life Expectancy:{" "}
             <span>
-              {selectedCountry
-                ? `${selectedCountry?.lifeExpectancy.toFixed(1)} years`
+              {selectedCountry?.lifeExpectancy?.value != null
+                ? `${Number(selectedCountry.lifeExpectancy.value).toFixed(1)} years`
                 : "--"}
             </span>
           </p>
           <p>
             Health Expenditure (% of GDP):{" "}
             <span>
-              {selectedCountry
-                ? `${selectedCountry?.healthExpenditure.toFixed(1)}%`
+              {selectedCountry?.healthExpenditure?.value != null
+                ? `${Number(selectedCountry.healthExpenditure.value).toFixed(1)}%`
                 : "--"}
             </span>
           </p>

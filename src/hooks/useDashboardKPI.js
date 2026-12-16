@@ -22,7 +22,7 @@ const useDashboardKPI = () => {
           lifeExpectancyResponse,
           infantMortalityResponse,
           healthExpenditureResponse,
-        ] = await Promise.all([
+        ] = await Promise.allSettled([
           getCountries(),
           getLifeExpectancy(),
           getInfantMortality(),
@@ -37,13 +37,29 @@ const useDashboardKPI = () => {
         });
 
         setKPIData({
-          countries: countriesResponse.total,
-          lifeExpectancy: lifeExpectancyResponse,
-          infantMortality: infantMortalityResponse,
-          healthExpenditure: healthExpenditureResponse,
+          countries:
+            countriesResponse.status === "fulfilled"
+              ? countriesResponse.value.total
+              : 0,
+
+          lifeExpectancy:
+            lifeExpectancyResponse.status === "fulfilled"
+              ? lifeExpectancyResponse.value
+              : [],
+
+          infantMortality:
+            infantMortalityResponse.status === "fulfilled"
+              ? infantMortalityResponse.value
+              : [],
+
+          healthExpenditure:
+            healthExpenditureResponse.status === "fulfilled"
+              ? healthExpenditureResponse.value
+              : [],
         });
       } catch (error) {
         console.error("Error in hook fetching all KPI data:", error);
+        throw error;
       }
     };
 
