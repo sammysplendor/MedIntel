@@ -1,16 +1,72 @@
-# React + Vite
+# MedIntel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### A global health intelligence platform that makes health data, trends, and news accessible through a clean and intuitive interface.
 
-Currently, two official plugins are available:
+## 🌍 Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+MedIntel brings together global health statistics, country-specific health indicators, and health news to help users explore and understand public health information.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Global Health Insights:** Explore global health trends and statistics.
+- **Country Profiles:** Discover health data for countries around the world.
+- **Health Analytics:** Explore indicators such as life expectancy, infant mortality, and health expenditure.
+- **Health News:** Stay updated with the latest health-related news.
+- **Smart Search:** Search across countries, health indicators, and health news.
+- **Data Visualization:** Understand health trends through interactive charts and visualizations.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-Data_Visualization-888888?style=for-the-badge)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+## 🔗 Data Source & APIs
+
+- **World Bank API:** Global development and health indicators.
+- **GNews API:** Health-related news and articles.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+2. Navigate into the project directory:
+```bash
+cd MedIntel
+```
+
+3. Install dependencies:
+```bash
+npm install
+```
+
+4. Configure your environment variables in .env.local:
+```bash
+VITE_GNEWS_API_KEY=your_gnews_api_key
+```
+
+5. Start the development environment:
+```bash
+npx vercel dev
+```
+
+## ☁️ Deployment
+
+MedIntel is deployed using vercel.
+
+## 📄 License
+
+This project is open-source and available for learning and educational purposes.
