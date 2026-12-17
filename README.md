@@ -40,7 +40,7 @@ MedIntel brings together global health statistics, country-specific health indic
 
 1. Clone the repository:
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/sammysplendor/MedIntel.git
 ```
 
 2. Navigate into the project directory:
