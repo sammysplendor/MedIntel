@@ -32,11 +32,7 @@ const TopNav = ({ isSidebarOpen, onToggleSidebar }) => {
   return (
     <>
       <nav className={styles.topNav}>
-        <Link to="">
-          <img src={medintelLogo} alt="MedIntel logo" width={150} />
-        </Link>
-
-        <div className={styles.actions}>
+        <div className={styles.brandGroup}>
           <button
             type="button"
             className={styles.menuButton}
@@ -50,6 +46,12 @@ const TopNav = ({ isSidebarOpen, onToggleSidebar }) => {
             {isSidebarOpen ? <X /> : <Menu />}
           </button>
 
+          <Link to="">
+            <img src={medintelLogo} alt="MedIntel logo" width={150} />
+          </Link>
+        </div>
+
+        <div className={styles.actions}>
           <button
             type="button"
             className={styles.searchBar}

@@ -13,12 +13,13 @@
   z-index: 15;
 }
 
-.topNav > a {
+.brandGroup {
   display: flex;
   align-items: center;
+  /* gap: 0.8rem; */
 }
 
-.topNav img {
+.brandGroup img {
   display: block;
   width: 15rem;
   max-width: 100%;
@@ -84,7 +85,7 @@
     padding: 1rem 1.6rem;
   }
 
-  .topNav img {
+  .brandGroup img {
     width: 12rem;
   }
 
