@@ -29,7 +29,7 @@ const TrendChart = ({
         <p>Historical trend for {countryName || "the selected country"}</p>
       </div>
 
-      <div className="p-8">
+      <div className="min-w-0 p-2 sm:p-8">
         {hasSelection ? (
           <ResponsiveContainer width="100%" height={400}>
             <LineChart data={chartData}>
@@ -68,7 +68,7 @@ const TrendChart = ({
             </LineChart>
           </ResponsiveContainer>
         ) : (
-          <div className="flex flex-col gap-4 justify-center items-center bg-surface rounded-2xl py-8 w-2/4 mx-auto">
+          <div className="flex flex-col gap-4 justify-center items-center bg-surface rounded-2xl py-8 px-4 w-full sm:w-2/4 mx-auto text-center">
             <h2>No data</h2>
             <p>Select an indicator and a country to see the trend</p>
           </div>

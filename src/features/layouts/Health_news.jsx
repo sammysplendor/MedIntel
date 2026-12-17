@@ -37,10 +37,10 @@ const Health_News = () => {
 
       {/* ===== NEWS SECTION ===== */}
       <section className="flex flex-col gap-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h3>Latest Health News</h3>
           <button
-            className="flex items-center justify-center gap-4 text-text-primary text-xl sm:text-2xl px-6 cursor-pointer"
+            className="flex items-center justify-center gap-3 text-text-primary text-xl sm:text-2xl px-2 sm:px-6 cursor-pointer self-start sm:self-auto"
             onClick={() => window.location.reload()}
             title="Refresh News"
           >

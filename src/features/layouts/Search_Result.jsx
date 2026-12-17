@@ -30,7 +30,7 @@ const SeachResult = () => {
 
       {/* SEARCH CATEGORIES */}
       <section>
-        <h3 className="mb-8">
+        <h3 className="mb-8 break-words">
           Showing results for <strong className="text-primary">{query}</strong>
         </h3>
         <div className="flex items-center gap-8 sm:gap-16 overflow-x-auto">
@@ -39,7 +39,7 @@ const SeachResult = () => {
               key={tab.value}
               variant={activeTab === tab.value ? "default" : "outline"}
               onClick={() => setActiveTab(tab.value)}
-              className="text-xl sm:text-2xl rounded-full text-white p-8 cursor-pointer"
+              className="text-xl sm:text-2xl rounded-full text-white p-4 sm:p-8 cursor-pointer"
             >
               {tab.label}
             </Button>

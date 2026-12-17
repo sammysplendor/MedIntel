@@ -31,19 +31,15 @@ const CountryDetails = () => {
     <main className="mainContent min-h-screen">
       {/* ===== BACK NAVIGATION ===== */}
 
-      <div className="mb-6">
+      <div className="mb-6 flex justify-start">
         <Button
           variant="ghost"
-          asChild
-          className="p-4 hover:bg-transparent text-lg sm:text-xl rounded-xl"
+          nativeButton={false}
+          render={<Link to="/Countries" />}
+          className="self-start p-4 hover:bg-transparent text-lg sm:text-xl rounded-xl flex justify-start items-center gap-2"
         >
-          <Link
-            to="/Countries"
-            className="flex justify-center items-center gap-2"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Countries
-          </Link>
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Countries
         </Button>
       </div>
 
@@ -154,10 +150,11 @@ const CountryDetails = () => {
                 </div>
 
                 <Button
-                  asChild
+                  nativeButton={false}
+                  render={<Link to="/Health_Analytics" />}
                   className="w-full sm:w-fit text-sm sm:text-lg p-4"
                 >
-                  <Link to="/Health_Analytics">View Analytics</Link>
+                  View Analytics
                 </Button>
               </CardContent>
             </Card>

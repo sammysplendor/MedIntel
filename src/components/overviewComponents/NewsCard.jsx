@@ -7,7 +7,7 @@ const NewsCard = ({ article }) => {
   const articleImage = article.image;
 
   return (
-    <div className="w-full flex flex-col gap-4 bg-surface border-2 border-solid border-border rounded-card p-8">
+    <div className="w-full min-w-0 flex flex-col gap-4 bg-surface border-2 border-solid border-border rounded-card p-4 sm:p-8">
       <span className="flex items-center gap-4 font-bold text-[1.3rem] text-text-muted">
         {badge}
       </span>
@@ -15,7 +15,7 @@ const NewsCard = ({ article }) => {
       <img
         src={articleImage}
         alt="Article image"
-        className="h-96 object-cover rounded-card"
+        className="h-48 sm:h-96 object-cover rounded-card"
       />
 
       <div className="flex flex-col gap-2">
@@ -26,8 +26,8 @@ const NewsCard = ({ article }) => {
         <p>{article.description}</p>
       </div>
 
-      <div className="flex justify-between items-center">
-        <span className="text-text-primary font-bold text-[1.2rem]">
+      <div className="flex flex-wrap justify-between items-center gap-3">
+        <span className="min-w-0 text-text-primary font-bold text-[1.2rem]">
           {article.source.name}
         </span>
         <a

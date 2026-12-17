@@ -8,31 +8,47 @@ import {
   TrendingUpDownIcon,
 } from "lucide-react";
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen, onNavigate }) => {
   const getLinkClass = ({ isActive }) => {
     return isActive ? styles.activeTab : styles.inactiveTab;
   };
 
   return (
-    <nav className={styles.sidebar}>
+    <nav
+      id="main-navigation"
+      className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ""}`}
+      aria-label="Main navigation"
+    >
       <div className={styles.mainTabs}>
-        <NavLink to="/" className={getLinkClass} end>
+        <NavLink to="/" className={getLinkClass} onClick={onNavigate} end>
           <LayoutDashboard className={styles.tabIcon} /> Dashboard
         </NavLink>
 
-        <NavLink to="Health_Analytics" className={getLinkClass}>
+        <NavLink
+          to="Health_Analytics"
+          className={getLinkClass}
+          onClick={onNavigate}
+        >
           <TrendingUpDownIcon className={styles.tabIcon} /> Health Analytics
         </NavLink>
 
-        <NavLink to="Countries" className={getLinkClass}>
+        <NavLink to="Countries" className={getLinkClass} onClick={onNavigate}>
           <Globe className={styles.tabIcon} /> Countries
         </NavLink>
 
-        <NavLink to="Vaccinations" className={getLinkClass}>
+        <NavLink
+          to="Vaccinations"
+          className={getLinkClass}
+          onClick={onNavigate}
+        >
           <Syringe className={styles.tabIcon} /> Vaccinations
         </NavLink>
 
-        <NavLink to="Health_news" className={getLinkClass}>
+        <NavLink
+          to="Health_news"
+          className={getLinkClass}
+          onClick={onNavigate}
+        >
           <Newspaper className={styles.tabIcon} /> Health News
         </NavLink>
       </div>

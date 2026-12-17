@@ -19,7 +19,7 @@ const HealthTrends = () => {
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex w-full justify-between">
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3>Global Health Trends</h3>
           <p>Monitor long-term changes in key global health indicators.</p>
@@ -27,7 +27,7 @@ const HealthTrends = () => {
         <select
           onChange={handleSelect}
           name="filter"
-          className="p-4 rounded-button bg-surface hover:bg-surface-hover duration-300 cursor-pointer focus:outline-none"
+          className="w-full sm:w-fit p-4 rounded-button bg-surface hover:bg-surface-hover duration-300 cursor-pointer focus:outline-none"
         >
           <option value={10}>Last 10 Years</option>
           <option value={15}>Last 15 Years</option>

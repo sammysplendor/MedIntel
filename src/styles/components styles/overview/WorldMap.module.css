@@ -78,3 +78,38 @@
 .tooltip {
   box-shadow: var(--shadow-glow);
 }
+
+@media (max-width: 900px) {
+  .sectionContent {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .mapContainer {
+    min-width: 0;
+  }
+
+  .mapContainer svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .countryDetail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mapContainer {
+    padding: 1rem 0.5rem;
+  }
+
+  .countryDetail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}

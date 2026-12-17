@@ -51,11 +51,11 @@ const Vaccinations = () => {
       </section>
 
       {/* ===== SELECTOR SECTION ===== */}
-      <section className="flex justify-between">
+      <section className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:justify-between">
         {/* ----- Immunization ----- */}
         <select
           name="Immmunizations"
-          className="p-4 bg-surface rounded-button border border-border"
+          className="w-full sm:w-fit p-4 bg-surface rounded-button border border-border"
           value={selectedImmunization}
           onChange={(e) => setSelectedImmunization(e.target.value)}
         >
@@ -73,7 +73,7 @@ const Vaccinations = () => {
           type="text"
           list="country-options"
           placeholder="Choose or type a country"
-          className="p-4 rounded-button border border-border w-fit placeholder:text-[1.4rem] text-[1.4rem]"
+          className="w-full sm:w-2/5 p-4 rounded-button border border-border placeholder:text-[1.4rem] text-[1.4rem]"
           value={typedCountryName}
           onChange={handleCountryChange}
         />
@@ -88,7 +88,7 @@ const Vaccinations = () => {
       {/* ===== VACCINATION RESULT SECTION ===== */}
       <section>
         {!selectedImmunizationOption ? (
-          <div className="mx-auto w-3/4 rounded-xl bg-surface py-16 flex flex-col gap-8 justify-center items-center">
+          <div className="mx-auto w-full sm:w-3/4 rounded-xl bg-surface py-12 sm:py-16 px-4 flex flex-col gap-6 sm:gap-8 justify-center items-center text-center">
             <h3>No data</h3>
             <p>
               Please select a country and an immunization option to see
@@ -119,7 +119,7 @@ const Vaccinations = () => {
                 <p>{latestRecord.indicator.value}</p>
 
                 <p className="mt-8">Latest Record:</p>
-                <h1 className="text-primary mx-10">
+                <h1 className="text-primary sm:mx-10 break-words">
                   {latestRecord.value}
                   {selectedImmunizationOption.unit}
                 </h1>

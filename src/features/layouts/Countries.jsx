@@ -108,7 +108,7 @@ const Countries = () => {
       </section>
 
       {!selectedIndicatorOption ? (
-        <div className="mx-auto w-3/4 rounded-xl bg-surface py-16 flex flex-col gap-8 justify-center items-center">
+        <div className="mx-auto w-full sm:w-3/4 rounded-xl bg-surface py-12 sm:py-16 px-4 flex flex-col gap-6 sm:gap-8 justify-center items-center text-center">
           <h3>No data</h3>
           <p>Please select an indicator to see global ranking</p>
         </div>
@@ -119,7 +119,7 @@ const Countries = () => {
             <p>Top 20 countries with the highest reported values</p>
           </div>
 
-          <div className="p-8">
+          <div className="p-2 sm:p-8">
             {rankingData.map((country, index) => (
               <div key={country.countryiso3code} className="flex gap-4 mb-4">
                 <h5>{index + 1}</h5>

@@ -54,3 +54,36 @@
   width: 2rem;
   height: 2rem;
 }
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+    top: 7rem;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    max-height: calc(100dvh - 7rem);
+    padding: 1rem 1.6rem;
+    border-right: 0;
+    border-bottom: 2px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .sidebarOpen {
+    display: flex;
+  }
+
+  .mainTabs {
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .mainTabs a {
+    min-height: 4.8rem;
+    padding: 1.2rem;
+  }
+
+  .inactiveTab:hover {
+    transform: none;
+  }
+}

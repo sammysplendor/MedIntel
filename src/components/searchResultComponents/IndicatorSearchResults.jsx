@@ -32,10 +32,10 @@ const IndicatorSearchResults = ({ indicators, isLoading }) => {
             {indicators.map((indicator) => (
               <Card
                 key={indicator.value}
-                className="bg-surface border hover:border-primary p-6"
+                className="bg-surface border hover:border-primary p-4 sm:p-6"
               >
                 <CardHeader>
-                  <CardTitle className="flex items-center justify-start gap-8 text-xl sm:text-2xl">
+                  <CardTitle className="flex items-center justify-start gap-4 sm:gap-8 text-xl sm:text-2xl">
                     <span className="p-2 sm:p-4 rounded-full bg-surface-hover text-primary">
                       <ChartNoAxesCombined className="w-5 h-5 sm:w-6 sm:h-6" />
                     </span>{" "}

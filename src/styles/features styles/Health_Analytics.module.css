@@ -35,3 +35,24 @@
 .historySection ul {
   padding: 1rem 2rem;
 }
+
+@media (max-width: 768px) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .selectors {
+    flex-direction: column;
+    gap: 1.2rem;
+
+    input {
+      width: 100%;
+    }
+
+    select {
+      width: 100%;
+    }
+  }
+}

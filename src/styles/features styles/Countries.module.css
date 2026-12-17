@@ -16,3 +16,9 @@
 .selector:hover {
   background: var(--color-surface-hover);
 }
+
+@media (max-width: 640px) {
+  .selector {
+    width: 100%;
+  }
+}
