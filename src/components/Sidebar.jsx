@@ -20,7 +20,7 @@ const Sidebar = ({ isOpen, onNavigate }) => {
       aria-label="Main navigation"
     >
       <div className={styles.mainTabs}>
-        <NavLink to="/" className={getLinkClass} onClick={onNavigate} end>
+        <NavLink to="/Dashboard" className={getLinkClass} onClick={onNavigate} end>
           <LayoutDashboard className={styles.tabIcon} /> Dashboard
         </NavLink>
 

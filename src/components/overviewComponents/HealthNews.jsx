@@ -49,7 +49,7 @@ const HealthNews = () => {
       <div>
         <button
           className="w-full rounded-xl border border-border text-2xl text-text-primary hover:bg-primary p-4 cursor-pointer"
-          onClick={() => navigate("/Health_News")}
+          onClick={() => navigate("/Dashboard/Health_news")}
         >
           <span className="inline-flex items-center gap-4 animate-shift-right">
             More News <ArrowRight className="w-5 h-5 sm:w-7 sm:h-7" />

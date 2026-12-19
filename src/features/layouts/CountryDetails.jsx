@@ -35,7 +35,7 @@ const CountryDetails = () => {
         <Button
           variant="ghost"
           nativeButton={false}
-          render={<Link to="/Countries" />}
+          render={<Link to="/Dashboard/Countries" />}
           className="self-start p-4 hover:bg-transparent text-lg sm:text-xl rounded-xl flex justify-start items-center gap-2"
         >
           <ArrowLeft className="mr-2 h-5 w-5" />
@@ -151,7 +151,7 @@ const CountryDetails = () => {
 
                 <Button
                   nativeButton={false}
-                  render={<Link to="/Health_Analytics" />}
+                  render={<Link to="/Dashboard/Health_Analytics" />}
                   className="w-full sm:w-fit text-sm sm:text-lg p-4"
                 >
                   View Analytics

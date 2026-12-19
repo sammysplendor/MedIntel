@@ -22,7 +22,7 @@ const TopNav = ({ isSidebarOpen, onToggleSidebar }) => {
     setSearchQuery(suggestion);
     setIsSearchOpen(false);
 
-    navigate(`/Search_Result?q=${encodeURIComponent(suggestion)}`);
+    navigate(`/Dashboard/Search_Result?q=${encodeURIComponent(suggestion)}`);
   };
 
   const handleSearch = (e) => {
@@ -32,7 +32,7 @@ const TopNav = ({ isSidebarOpen, onToggleSidebar }) => {
 
     setIsSearchOpen(false);
 
-    navigate(`/Search_Result?q=${encodeURIComponent(query)}`);
+    navigate(`/Dashboard/Search_Result?q=${encodeURIComponent(query)}`);
   };
 
   return (
@@ -52,7 +52,7 @@ const TopNav = ({ isSidebarOpen, onToggleSidebar }) => {
             {isSidebarOpen ? <X /> : <Menu />}
           </button>
 
-          <Link to="">
+          <Link to="/Dashboard">
             <img src={medintelLogo} alt="MedIntel logo" width={150} />
           </Link>
         </div>

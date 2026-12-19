@@ -30,7 +30,7 @@ const ErrorState = () => {
               </Button>
 
               <Button variant="outline" asChild>
-                <Link to="/Countries">Back to Countries</Link>
+                <Link to="/Dashboard/Countries">Back to Countries</Link>
               </Button>
             </div>
           </CardContent>
