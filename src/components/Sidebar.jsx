@@ -1,16 +1,23 @@
 import styles from "../styles/components styles/Sidebar.module.css";
 import { NavLink } from "react-router-dom";
 import {
+  ExternalLinkIcon,
   Globe,
   LayoutDashboard,
   Newspaper,
   Syringe,
   TrendingUpDownIcon,
 } from "lucide-react";
+import { toast } from "sonner";
 
 const Sidebar = ({ isOpen, onNavigate }) => {
   const getLinkClass = ({ isActive }) => {
     return isActive ? styles.activeTab : styles.inactiveTab;
+  };
+
+  const handleExit = () => {
+    toast.success("You have exited the dashboard");
+    onNavigate?.();
   };
 
   return (
@@ -20,7 +27,12 @@ const Sidebar = ({ isOpen, onNavigate }) => {
       aria-label="Main navigation"
     >
       <div className={styles.mainTabs}>
-        <NavLink to="/Dashboard" className={getLinkClass} onClick={onNavigate} end>
+        <NavLink
+          to="/Dashboard"
+          className={getLinkClass}
+          onClick={onNavigate}
+          end
+        >
           <LayoutDashboard className={styles.tabIcon} /> Dashboard
         </NavLink>
 
@@ -44,12 +56,14 @@ const Sidebar = ({ isOpen, onNavigate }) => {
           <Syringe className={styles.tabIcon} /> Vaccinations
         </NavLink>
 
-        <NavLink
-          to="Health_news"
-          className={getLinkClass}
-          onClick={onNavigate}
-        >
+        <NavLink to="Health_news" className={getLinkClass} onClick={onNavigate}>
           <Newspaper className={styles.tabIcon} /> Health News
+        </NavLink>
+      </div>
+
+      <div className={styles.footerTabs}>
+        <NavLink to="/" className={getLinkClass} onClick={handleExit}>
+          <ExternalLinkIcon className={styles.tabIcon} /> Exit
         </NavLink>
       </div>
     </nav>

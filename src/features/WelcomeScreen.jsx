@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import medintelLogo from "../assets/medintel_logo.png";
+import { toast } from "sonner";
 
 const WelcomeScreen = () => {
   const navigate = useNavigate();
@@ -29,7 +30,10 @@ const WelcomeScreen = () => {
           </p>
 
           <Button
-            onClick={() => navigate("/Dashboard")}
+            onClick={() => {
+              navigate("/Dashboard");
+              toast.success("Welcome to MedIntel Dashboard.");
+            }}
             className="p-8 text-xl sm:text-2xl text-text-primary cursor-pointer"
           >
             <span className="inline-flex items-center gap-4 animate-shift-right">
