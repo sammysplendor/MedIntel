@@ -8,12 +8,15 @@ import Vaccinations from "../features/layouts/Vaccinations";
 import Health_news from "../features/layouts/Health_news";
 import SeachResult from "@/features/layouts/Search_Result";
 import { Toaster } from "sonner";
+import WelcomeScreen from "@/features/WelcomeScreen";
 
 const AppRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<MainLayout />}>
+        <Route path="/" element={<WelcomeScreen />} />
+
+        <Route path="/Dashboard" element={<MainLayout />}>
           <Route index element={<Overview />} />
           <Route path="Health_Analytics" element={<Health_Analytics />} />
           <Route path="Countries" element={<Countries />} />

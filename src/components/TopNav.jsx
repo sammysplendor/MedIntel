@@ -3,7 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import medintelLogo from "../assets/medintel_logo.png";
 import { Menu, Search, X } from "lucide-react";
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
 import { Button } from "./ui/button";
 
 const TopNav = ({ isSidebarOpen, onToggleSidebar }) => {
@@ -86,40 +92,35 @@ const TopNav = ({ isSidebarOpen, onToggleSidebar }) => {
             </Button>
           </form>
 
-          <DialogHeader>
-            <DialogTitle className={"text-2xl sm:text-3xl"}>
-              Suggested Searches
+          <DialogHeader className="mt-6">
+            <DialogTitle className="text-xl sm:text-2xl font-medium text-text-secondary">
+              Suggested searches
             </DialogTitle>
+
+            <DialogDescription className="text-sm sm:text-lg text-muted-foreground">
+              Explore health topics, countries and indicators.
+            </DialogDescription>
           </DialogHeader>
-          <div className="flex flex-wrap justify-start gap-3 sm:gap-6 py-4">
-            <Button
-              variant="outline"
-              onClick={() => handleSuggestedSearch("Malaria")}
-              className="border border-border bg-transparent text-lg px-4 py-3 sm:px-6 sm:py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
-            >
-              Malaria
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => handleSuggestedSearch("Nigeria")}
-              className="border border-border bg-transparent text-lg px-4 py-3 sm:px-6 sm:py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
-            >
-              Nigeria
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => handleSuggestedSearch("Life Expectancy")}
-              className="border border-border bg-transparent text-lg px-4 py-3 sm:px-6 sm:py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
-            >
-              Life Expectancy
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => handleSuggestedSearch("Cancer")}
-              className="border border-border bg-transparent text-lg px-4 py-3 sm:px-6 sm:py-5 hover:bg-surface-hover hover:text-text-secondary cursor-pointer"
-            >
-              Cancer
-            </Button>
+
+          <div className="flex flex-wrap gap-2 py-3">
+            {[
+              "Malaria",
+              "Cancer",
+              "United States",
+              "Nigeria",
+              "Life Expectancy",
+              "Infant Mortality",
+            ].map((suggestion) => (
+              <Button
+                key={suggestion}
+                type="button"
+                variant="outline"
+                onClick={() => handleSuggestedSearch(suggestion)}
+                className="rounded-full border-border bg-transparent px-4 py-2 text-sm sm:text-lg font-normal text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-colors cursor-pointer"
+              >
+                {suggestion}
+              </Button>
+            ))}
           </div>
         </DialogContent>
       </Dialog>

@@ -38,7 +38,7 @@ const CountryDetails = () => {
           render={<Link to="/Countries" />}
           className="self-start p-4 hover:bg-transparent text-lg sm:text-xl rounded-xl flex justify-start items-center gap-2"
         >
-          <ArrowLeft className="mr-2 h-4 w-4" />
+          <ArrowLeft className="mr-2 h-5 w-5" />
           Back to Countries
         </Button>
       </div>

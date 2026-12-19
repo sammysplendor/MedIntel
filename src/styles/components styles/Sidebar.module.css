@@ -60,9 +60,11 @@
     display: none;
     top: 7rem;
     right: 0;
-    bottom: auto;
+    bottom: 0;
     width: 100%;
-    max-height: calc(100dvh - 7rem);
+    height: calc(100vh - 7rem);
+    height: calc(100dvh - 7rem);
+    max-height: none;
     padding: 1rem 1.6rem;
     border-right: 0;
     border-bottom: 2px solid var(--color-border);
@@ -74,13 +76,13 @@
   }
 
   .mainTabs {
-    gap: 0.5rem;
+    gap: 1rem;
     padding: 0;
   }
 
   .mainTabs a {
-    min-height: 4.8rem;
-    padding: 1.2rem;
+    min-height: 6rem;
+    padding: 1.4rem;
   }
 
   .inactiveTab:hover {
