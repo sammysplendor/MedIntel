@@ -11,7 +11,6 @@ const useGlobalHealthTrends = () => {
       setLoading(true);
       const fetchedData = await getGlobalHealthData(selectedYears);
 
-      console.log("Global health data:", fetchedData);
       setData(fetchedData);
 
       setLoading(false);

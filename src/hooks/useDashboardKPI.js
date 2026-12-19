@@ -32,12 +32,14 @@ const useDashboardKPI = () => {
           getHealthExpenditure(),
         ]);
 
-        console.log({
-          countries: countriesResponse.total,
-          lifeExpectancy: lifeExpectancyResponse,
-          infantMortality: infantMortalityResponse,
-          healthExpenditure: healthExpenditureResponse,
-        });
+        /*
+          console.log({
+            countries: countriesResponse.total,
+            lifeExpectancy: lifeExpectancyResponse,
+            infantMortality: infantMortalityResponse,
+            healthExpenditure: healthExpenditureResponse,
+          });
+        */
 
         setKPIData({
           countries:
