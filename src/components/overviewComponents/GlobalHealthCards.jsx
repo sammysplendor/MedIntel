@@ -3,7 +3,7 @@ import styles from "../../styles/components styles/overview/GlobalHealthCards.mo
 import { Baby, Globe, HeartPulse, Hospital } from "lucide-react";
 
 const GlobalHealthCards = () => {
-  const { KPIData } = useDashboardKPI();
+  const { KPIData, isLoading } = useDashboardKPI();
 
   // ===== EXTRACT THE VALUES ===== //
   // ----- The timelines
@@ -49,7 +49,11 @@ const GlobalHealthCards = () => {
           <Globe className={styles.cardIcon} /> Countries & Economies Events
         </p>
 
-        <h2>{KPIData.countries}</h2>
+        {isLoading ? (
+          <p className="text-xl sm:text-2xl font-bold">Loading data...</p>
+        ) : (
+          <h2>{KPIData.countries}</h2>
+        )}
 
         <small className={styles.cardFooter}>World Bank Coverage</small>
       </div>
@@ -60,7 +64,11 @@ const GlobalHealthCards = () => {
           <HeartPulse className={styles.cardIcon} /> Global Life Expectancy
         </p>
 
-        <h2>{lifeExpectancyValue}</h2>
+        {isLoading ? (
+          <p className="text-xl sm:text-2xl font-bold">Loading data...</p>
+        ) : (
+          <h2>{lifeExpectancyValue}</h2>
+        )}
 
         <small className={styles.cardFooter}>As of {lifeYear} (World)</small>
       </div>
@@ -71,7 +79,11 @@ const GlobalHealthCards = () => {
           <Baby className={styles.cardIcon} /> Infant Mortality
         </p>
 
-        <h2>{infantMortalityValue}</h2>
+        {isLoading ? (
+          <p className="text-xl sm:text-2xl font-bold">Loading data...</p>
+        ) : (
+          <h2>{infantMortalityValue}</h2>
+        )}
 
         <small className={styles.cardFooter}>
           per 1,000 Live Births ({infantYear})
@@ -84,7 +96,11 @@ const GlobalHealthCards = () => {
           <Hospital className={styles.cardIcon} /> Health Expenditure
         </p>
 
-        <h2>{expenditureValue}</h2>
+        {isLoading ? (
+          <p className="text-xl sm:text-2xl font-bold">Loading data...</p>
+        ) : (
+          <h2>{expenditureValue}</h2>
+        )}
 
         <small className={styles.cardFooter}>of Global GDP</small>
       </div>

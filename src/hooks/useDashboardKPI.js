@@ -7,6 +7,7 @@ import {
 } from "../api/worldbankApi";
 
 const useDashboardKPI = () => {
+  const [isLoading, setIsLoading] = useState(true);
   const [KPIData, setKPIData] = useState({
     countries: [],
     lifeExpectancy: "",
@@ -16,6 +17,8 @@ const useDashboardKPI = () => {
 
   useEffect(() => {
     const fetchAllKPIData = async () => {
+      setIsLoading(true);
+
       try {
         const [
           countriesResponse,
@@ -60,13 +63,15 @@ const useDashboardKPI = () => {
       } catch (error) {
         console.error("Error in hook fetching all KPI data:", error);
         throw error;
+      } finally {
+        setIsLoading(false);
       }
     };
 
     fetchAllKPIData();
   }, []);
 
-  return { KPIData };
+  return { KPIData, isLoading };
 };
 
 export default useDashboardKPI;
