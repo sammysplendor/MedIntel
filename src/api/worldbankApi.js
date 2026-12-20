@@ -8,7 +8,6 @@ export const getCountries = async () => {
         per_page: 400,
       },
     });
-    console.log(response.data);
 
     return {
       total: response.data[0].total,
@@ -127,12 +126,6 @@ export const getGlobalHealthData = async (years) => {
     const healthData = healthResponse.data[1];
     const infantMortalityData = infantMortalityResponse.data[1];
 
-    console.log("RAW LIFE RESPONSE:", lifeResponse.data);
-    console.log("RESPONSE TYPE:", typeof lifeResponse.data);
-    console.log("IS ARRAY:", Array.isArray(lifeResponse.data));
-
-    console.log("LIFE DATA:", lifeData);
-
     const chartData = lifeData?.map((item) => {
       const year = item.date;
 
@@ -160,13 +153,13 @@ export const getGlobalHealthData = async (years) => {
 
 export const getIndicatorHistory = async (countryCode, indicatorCode) => {
   try {
-    console.log("country:", countryCode);
-    console.log("indicator:", indicatorCode);
+    // console.log("country:", countryCode);
+    // console.log("indicator:", indicatorCode);
 
     const response = await worldbankApi.get(
       `/country/${countryCode}/indicator/${indicatorCode}`,
     );
-    console.log("Fetching for:", countryCode, indicatorCode);
+    // console.log("Fetching for:", countryCode, indicatorCode);
     return response.data[1] ?? [];
   } catch (error) {
     console.error("Error fetching country indicator history:", error);
@@ -200,7 +193,6 @@ export const getVaccinationData = async (countryCode, immunizationCode) => {
       `/country/${countryCode}/indicator/${immunizationCode}`,
     );
 
-    console.log("Vaccination Response:", response.data);
     return response.data?.[1];
   } catch (error) {
     console.error("Error fetching vaccination data:", error);

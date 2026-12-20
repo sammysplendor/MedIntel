@@ -15,8 +15,6 @@ const Health_News = () => {
 
       const newsData = await getHealthNews(10);
 
-      console.log("HEALTH NEWS API RESPOSE:", newsData);
-
       setHealthNews(newsData.articles || []);
       setIsloading(false);
     };

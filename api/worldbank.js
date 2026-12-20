@@ -16,6 +16,26 @@ export default async function handler(req, res) {
 
     const data = await response.json();
 
+    /* 
+      const url = `https://api.worldbank.org/v2/${path}?${query}`;
+
+      console.log("WORLD BANK REQUEST URL:", url);
+
+      const response = await fetch(url);
+
+      console.log("WORLD BANK STATUS:", response.status);
+      console.log(
+        "WORLD BANK CONTENT TYPE:",
+        response.headers.get("content-type"),
+      );
+
+      const responseText = await response.text();
+
+      console.log("WORLD BANK RESPONSE:", responseText.slice(0, 500));
+
+      const data = JSON.parse(responseText);
+    */
+
     return res.status(response.status).json(data);
   } catch (error) {
     console.error("World Bank proxy error:", error);

@@ -119,7 +119,7 @@ const Vaccinations = () => {
                 <p>{latestRecord.indicator.value}</p>
 
                 <p className="mt-8">Latest Record:</p>
-                <h1 className="text-primary sm:mx-10 break-words">
+                <h1 className="text-primary sm:mx-10 wrap-break-word">
                   {latestRecord.value}
                   {selectedImmunizationOption.unit}
                 </h1>

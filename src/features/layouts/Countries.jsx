@@ -57,8 +57,6 @@ const Countries = () => {
           .sort((a, b) => Number(b.value) - Number(a.value))
           .slice(0, 20);
 
-        console.log("Top 10:", top10);
-
         setRankingData(
           top10.map((country) => ({
             ...country,
