@@ -116,12 +116,6 @@ export const getGlobalHealthData = async (years) => {
         ),
       ]);
 
-    console.log({
-      lifeExpectancy: lifeResponse,
-      healthExpenditure: healthResponse,
-      infantMortality: infantMortalityResponse,
-    });
-
     const lifeData = lifeResponse.data[1];
     const healthData = healthResponse.data[1];
     const infantMortalityData = infantMortalityResponse.data[1];

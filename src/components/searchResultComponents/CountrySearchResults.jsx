@@ -46,7 +46,7 @@ const CountrySearchResults = ({ countries, isLoading }) => {
                     Region: {country.region.value}
                   </CardDescription>
                   <Link
-                    to={`/Countries/${country.id}`}
+                    to={`/Dashboard/Countries/${country.id}`}
                     className="group inline-block"
                   >
                     <CardAction className="mt-6 text-text-primary hover:text-primary text-xl w-full flex justify-start items-center gap-4 transition-transform duration-200 ease-out group-hover:translate-x-1.5">

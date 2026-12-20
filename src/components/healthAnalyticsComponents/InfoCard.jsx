@@ -17,12 +17,12 @@ const InfoCard = ({ indicator, latestRecord, loading, countryName }) => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
         <div className="flex flex-col gap-6">
           <p>Latest Value:</p>
-          <h3>{loading ? "..." : formattedValue}</h3>
+          <h3>{loading ? <h5>Loading data...</h5> : formattedValue}</h3>
         </div>
 
         <div className="flex flex-col gap-6">
           <p>Latest Year:</p>
-          <h3>{loading ? "..." : latestYear}</h3>
+          <h3>{loading ? <h5>Loading data...</h5> : latestYear}</h3>
         </div>
 
         <div className="flex flex-col gap-6">

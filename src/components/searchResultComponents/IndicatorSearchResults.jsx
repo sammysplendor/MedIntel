@@ -54,7 +54,7 @@ const IndicatorSearchResults = ({ indicators, isLoading }) => {
                     <small className="text-sm">Code: {indicator.code}</small>
                   </div>
                   <Link
-                    to={`/Health_Analytics?indicator=${encodeURIComponent(indicator.code)}`}
+                    to={`/Dashboard/Health_Analytics?indicator=${encodeURIComponent(indicator.code)}`}
                     className="group inline-block"
                   >
                     <CardAction className="mt-6 text-text-primary hover:text-primary text-xl w-full flex justify-start items-center gap-4 transition-transform duration-200 ease-out group-hover:translate-x-1.5">

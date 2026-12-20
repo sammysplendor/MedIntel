@@ -9,7 +9,7 @@ const WelcomeScreen = () => {
   const navigate = useNavigate();
 
   return (
-    <main className="min-h-dvh px-4 sm:px-24 flex flex-col">
+    <main className="min-h-dvh mx-4 mb-16 px-4 sm:mb-4 sm:px-24 flex flex-col">
       <div className="grid sm:grid-cols-2 gap-8 flex-1">
         {/* LEFT SECTION */}
         <section className="flex flex-col justify-center gap-8">
