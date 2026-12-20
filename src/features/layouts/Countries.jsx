@@ -10,10 +10,15 @@ const Countries = () => {
   const [loadingData, setLoadingData] = useState(false);
 
   const handleIndicator = (e) => {
-    setSelectedIndicator(e.target.value);
+    const indicator = e.target.value;
+    setSelectedIndicator(indicator);
+    setLoadingData(Boolean(indicator));
+    setRankingData([]);
   };
 
   useEffect(() => {
+    let isCurrentRequest = true;
+
     const fetchRanking = async () => {
       if (!selectedIndicator) return;
 
@@ -52,28 +57,36 @@ const Countries = () => {
             countryIds.has(item.countryiso3code),
         );
 
-        // Sort by highest reported value and take top 10
-        const top10 = actualCountriesOnly
+        // Sort by highest reported value and take top 20
+        const top20 = actualCountriesOnly
           .sort((a, b) => Number(b.value) - Number(a.value))
           .slice(0, 20);
 
-        setRankingData(
-          top10.map((country) => ({
-            ...country,
-            countryName:
-              countryNames.get(country.country?.id) ||
-              country.country?.value ||
-              "Unknown Country",
-          })),
-        );
+        if (isCurrentRequest) {
+          setRankingData(
+            top20.map((country) => ({
+              ...country,
+              countryName:
+                countryNames.get(country.country?.id) ||
+                country.country?.value ||
+                "Unknown Country",
+            })),
+          );
+        }
       } catch (error) {
         console.error("Error fetching ranking data:", error);
       } finally {
-        setLoadingData(false);
+        if (isCurrentRequest) {
+          setLoadingData(false);
+        }
       }
     };
 
     fetchRanking();
+
+    return () => {
+      isCurrentRequest = false;
+    };
   }, [selectedIndicator]);
 
   const selectedIndicatorOption = indicatorOptions.find(
@@ -95,7 +108,7 @@ const Countries = () => {
           value={selectedIndicator}
           onChange={handleIndicator}
         >
-          <option value="Indicator">Select an Indicator</option>
+          <option value="">Select an Indicator</option>
 
           {indicatorOptions.map((option) => (
             <option key={option.code} value={option.code}>
@@ -110,6 +123,12 @@ const Countries = () => {
           <h3>No data</h3>
           <p>Please select an indicator to see global ranking</p>
         </div>
+      ) : loadingData ? (
+        <div className="mx-auto w-full sm:w-3/4 py-12 sm:py-16 px-4 flex flex-col gap-6 sm:gap-8 justify-center items-center text-center">
+          <h3 className="text-muted-foreground">
+            Data loading, please wait...
+          </h3>
+        </div>
       ) : rankingData.length > 0 ? (
         <section>
           <div>
@@ -121,23 +140,17 @@ const Countries = () => {
             {rankingData.map((country, index) => (
               <div key={country.countryiso3code} className="flex gap-4 mb-4">
                 <h5>{index + 1}</h5>
-                {loadingData ? (
-                  <p>
-                    <i>Loading country...</i>
-                  </p>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <h5>
-                      <span className="font-light">{country.countryName}:</span>{" "}
-                      {Number(country.value).toLocaleString(undefined, {
-                        maximumFractionDigits: 1,
-                      })}
-                    </h5>
-                    <span className="text-text-secondary text-[1.4rem]">
-                      {selectedIndicatorOption.unit}
-                    </span>
-                  </div>
-                )}
+                <div className="flex items-center gap-2">
+                  <h5>
+                    <span className="font-light">{country.countryName}:</span>{" "}
+                    {Number(country.value).toLocaleString(undefined, {
+                      maximumFractionDigits: 1,
+                    })}
+                  </h5>
+                  <span className="text-text-secondary text-[1.4rem]">
+                    {selectedIndicatorOption.unit}
+                  </span>
+                </div>
               </div>
             ))}
           </div>
