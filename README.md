@@ -1,6 +1,7 @@
 # MedIntel
 
 ### A global health intelligence platform that makes health data, trends, and news accessible through a clean and intuitive interface.
+**Explore MedIntel:** [https://www.medintel.cc.cd](https://www.medintel.cc.cd)
 
 ## 🌍 Overview
 
@@ -55,7 +56,7 @@ npm install
 
 4. Configure your environment variables in .env.local:
 ```bash
-VITE_GNEWS_API_KEY=your_gnews_api_key
+GNEWS_API_KEY=your_gnews_api_key
 ```
 
 5. Start the development environment:
