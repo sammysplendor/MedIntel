@@ -31,7 +31,7 @@ const Footer = () => {
 
       <div className={styles.bottom}>
         <small>&copy; {currentYear} MedIntel</small>
-        <small>Powered by React & trusted public health data.</small>
+        <small>Global health data. Meaningful insights.</small>
       </div>
     </footer>
   );
