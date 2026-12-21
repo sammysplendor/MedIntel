@@ -1,8 +1,6 @@
 import axios from "axios";
 import { NEWS_API_BASE_URL } from "../constants/config";
 
-const NEWS_API_KEY = import.meta.env.VITE_GNEWS_API_KEY;
-
 export const worldbankApi = axios.create({
   baseURL: "/api/worldbank",
   params: {
@@ -26,7 +24,4 @@ worldbankApi.interceptors.request.use((config) => {
 
 export const newsApi = axios.create({
   baseURL: NEWS_API_BASE_URL,
-  params: {
-    apikey: NEWS_API_KEY,
-  },
 });
