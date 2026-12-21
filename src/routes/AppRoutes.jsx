@@ -5,7 +5,7 @@ import Health_Analytics from "../features/layouts/Health_Analytics";
 import Countries from "../features/layouts/Countries";
 import CountryDetails from "../features/layouts/CountryDetails";
 import Vaccinations from "../features/layouts/Vaccinations";
-import Health_News from "../features/layouts/Health_News";
+import Health_news from "../features/layouts/Health_News";
 import SeachResult from "@/features/layouts/Search_Result";
 import { Toaster } from "sonner";
 import WelcomeScreen from "@/features/WelcomeScreen";
@@ -22,7 +22,7 @@ const AppRoutes = () => {
           <Route path="Countries" element={<Countries />} />
           <Route path="Countries/:countryCode" element={<CountryDetails />} />
           <Route path="Vaccinations" element={<Vaccinations />} />
-          <Route path="Health_News" element={<Health_News />} />
+          <Route path="Health_news" element={<Health_news />} />
           <Route path="Search_Result" element={<SeachResult />} />
         </Route>
       </Routes>
