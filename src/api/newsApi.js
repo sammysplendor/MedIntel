@@ -1,7 +1,7 @@
 import { newsApi } from "./axiosInstance";
 
 export const getHealthNews = async (limit = 10) => {
-  const CACHE_KEY = `health_news_${limit}`;
+  const CACHE_KEY = `health_News_${limit}`;
   const cachedNews = JSON.parse(localStorage.getItem(CACHE_KEY));
 
   const TEN_MINUTES = 10 * 60 * 1000;

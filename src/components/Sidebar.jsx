@@ -56,7 +56,7 @@ const Sidebar = ({ isOpen, onNavigate }) => {
           <Syringe className={styles.tabIcon} /> Vaccinations
         </NavLink>
 
-        <NavLink to="Health_news" className={getLinkClass} onClick={onNavigate}>
+        <NavLink to="Health_News" className={getLinkClass} onClick={onNavigate}>
           <Newspaper className={styles.tabIcon} /> Health News
         </NavLink>
       </div>
