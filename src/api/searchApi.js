@@ -87,8 +87,9 @@ export const searchHealthNews = async (query) => {
       lastRequestTime = Date.now();
 
       try {
-        const response = await newsApi.get("/search", {
+        const response = await newsApi.get("/", {
           params: {
+            endpoint: "search",
             q: searchTerm,
             lang: "en",
             max: 5,

@@ -11,8 +11,9 @@ export const getHealthNews = async (limit = 10) => {
   }
 
   try {
-    const response = await newsApi.get("/top-headlines", {
+    const response = await newsApi.get("/", {
       params: {
+        endpoint: "top-headlines",
         category: "health",
         lang: "en",
         max: limit,
