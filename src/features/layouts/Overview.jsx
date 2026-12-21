@@ -1,7 +1,7 @@
 import styles from "../../styles/features styles/Overview.module.css";
 import { formatedDate, getGreeting } from "../../utils/dateUtils";
 import GlobalHealthCards from "../../components/overviewComponents/GlobalHealthCards";
-import WorldMap from "../../components/overviewComponents/worldMap";
+import WorldMap from "../../components/overviewComponents/WorldMap";
 import HealthNews from "../../components/overviewComponents/HealthNews";
 import HealthTrends from "../../components/overviewComponents/HealthTrends";
 import Footer from "../../components/Footer";

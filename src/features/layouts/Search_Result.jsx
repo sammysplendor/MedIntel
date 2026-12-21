@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSearchResults } from "@/hooks/useSearchResults";
-import CountrySearchResults from "@/components/searchResultComponents/countrySearchResults";
+import CountrySearchResults from "@/components/searchResultComponents/CountrySearchResults";
 import IndicatorSearchResults from "@/components/searchResultComponents/IndicatorSearchResults";
 import NewsSearchResults from "@/components/searchResultComponents/NewsSearchResults";
 import { Separator } from "@/components/ui/separator";
